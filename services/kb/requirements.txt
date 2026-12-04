@@ -3,5 +3,6 @@ uvicorn==0.32.0
 pydantic==2.9.2
 psycopg[binary]==3.2.3
 pgvector==0.3.6
-fastembed==0.4.2
+fastembed==0.9.1
+pillow==13.0.0  # pulled in by fastembed; >=13 fixes 4 critical CVEs (Trivy)
 pyyaml==6.0.2
