@@ -1,4 +1,5 @@
 """M5 tool layer: the single controlled exit to the internet."""
+import logging
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
@@ -57,6 +58,7 @@ async def chat(req: LLMRequest) -> dict[str, Any]:
     try:
         return await llm.chat([m.model_dump() for m in req.messages], req.max_tokens, req.json_mode, req.model)
     except Refused as e:
+        logging.getLogger("uvicorn.error").warning("llm refused agent=%s: %s", req.agent, e.reason)
         raise HTTPException(e.status, e.reason) from e
 
 

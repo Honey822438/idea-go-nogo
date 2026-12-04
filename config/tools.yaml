@@ -16,5 +16,5 @@ domains:
 llm:
   providers:
     groq: {base_url: "https://api.groq.com/openai/v1", usd_per_mtok_in: 0.15, usd_per_mtok_out: 0.60}  # gpt-oss-120b list price
-  max_tokens: 1500
-  timeout_s: 60
+  max_tokens: 2500
+  timeout_s: 90

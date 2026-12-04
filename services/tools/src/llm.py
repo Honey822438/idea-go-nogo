@@ -27,25 +27,30 @@ class LLMProxy:
                                 "max_tokens": min(max_tokens, self.cfg["max_tokens"])}
         if json_mode:
             body["response_format"] = {"type": "json_object"}
+        if body["model"].startswith("openai/gpt-oss"):
+            body["reasoning_effort"] = "low"  # leave room for the answer inside max_tokens
         t0, delay = time.monotonic(), 2.0
-        for attempt in range(4):
+        for attempt in range(6):
             try:
                 r = await self.client.post(f"{p['base_url']}/chat/completions", json=body,
                                            headers={"Authorization": f"Bearer {key}"},
                                            timeout=self.cfg["timeout_s"])
             except httpx.HTTPError as e:
-                if attempt == 3:
+                if attempt == 5:
                     self.stats["llm_errors"] += 1
                     raise Refused(504, f"LLM upstream error: {type(e).__name__}") from e
             else:
                 if r.status_code == 200:
                     break
-                if r.status_code not in (429, 500, 502, 503) or attempt == 3:
+                if r.status_code == 400 and "json_validate_failed" in r.text:
+                    self.stats["llm_errors"] += 1
+                    raise Refused(422, "model produced invalid JSON")
+                if r.status_code not in (429, 500, 502, 503) or attempt == 5:
                     self.stats["llm_errors"] += 1
                     raise Refused(502, f"LLM error {r.status_code}: {r.text[:200]}")
                 ra = r.headers.get("retry-after")
                 delay = max(delay, float(ra)) if ra and ra.replace(".", "").isdigit() else delay
-            await asyncio.sleep(min(delay, 20))
+            await asyncio.sleep(min(delay, 30))  # free tiers: per-minute token caps
             delay *= 2
         data = r.json()
         u = data.get("usage", {})
