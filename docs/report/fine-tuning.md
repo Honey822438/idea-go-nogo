@@ -36,14 +36,47 @@ The merged weights are exported to GGUF q4_k_m and served by llama.cpp behind M1
 
 [Placeholder: training/validation loss curve]
 
-## Evaluation (`eval/finetune/compare.py`, on the 60 hand-checked rows)
-| Model | Valid JSON % | Score MAE ↓ | Within ±0.5 % | Abstain agreement % | Cites only retrieved ids % | Latency p50 |
-|---|---|---|---|---|---|---|
-| Base Qwen2.5-1.5B | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
-| **Fine-tuned (ours)** | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
-| Hosted (gpt-oss-120b) | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
+## Training run (2026-12-05)
+- Qwen2.5-1.5B-Instruct, QLoRA via Unsloth on a Colab T4: 3 epochs, 90 steps.
+- 216 train rows and 24 validation rows (split by idea).
+- 18.5M trainable parameters (1.18% of the model).
+- Exported as GGUF q4_k_m (986 MB) and published as release asset `model-v1`.
 
-Interpretation: `TODO`. Expected: fine-tuning mostly fixes format and citation discipline, while the hosted model stays stronger on nuanced judgments.
+**Notebook fixes needed on the day.** The notebook pinned 2024 versions, which broke on today's Colab (Python 3.13). The repository being private also stopped the `git clone`. Fixes:
+- one install cell: `pip install -U unsloth unsloth_zoo transformers trl peft accelerate bitsandbytes pyyaml`, then `"protobuf>=5.29.1,<7"` to restore the Google packages;
+- the clone cell runs `%cd /content`, `rm -rf repo`, then clones, so a re-run starts clean;
+- TRL's renamed arguments (`processing_class`, `max_length`) are chosen at run time;
+- the predictions are downloaded in their own cell, before the GGUF export, so they survive if the export runs out of memory.
+
+## Evaluation (`eval/finetune/compare.py`, 60 test rows)
+> **Provisional:** these numbers are scored against the *drafted* labels, because the hand-check is not applied yet. They are rerun with `python jobs/finetune/handcheck.py apply && python eval/finetune/compare.py` once both people have checked their 30 rows. The hosted row covers only 9 of 60 rows so far, because gpt-oss-120b hit Groq's 200k tokens/day cap.
+
+| Model | n | Valid JSON | Score MAE ↓ | Within ±1 | Abstain agreement | Real evidence ids | Latency p50 | Cost / score |
+|---|---|---|---|---|---|---|---|---|
+| Base Qwen2.5-1.5B (zero-shot) | 60 | 32% | 1.67 | 47% | 79% | – (cites none) | 1.9 s (T4) | $0 |
+| **Fine-tuned (ours)** | 60 | **100%** | 1.67 | **55%** | 70% | **100%** | **1.6 s (T4)** | $0 |
+| Hosted gpt-oss-120b (zero-shot) | 9 | 100% | 1.00 | 67% | 78% | 100% | 19.8 s* | $0.00022 |
+
+\* Hosted latency includes waiting on Groq's rate limiter. A call without waiting takes about 0.7–1 s (see `docs/report/agenticops.md`).
+
+**What fine-tuning fixed.**
+- **Format:** the base model produced the required JSON on only 32% of rows. It invented keys (`{"demand_pain": 3, "details": …}`), wrapped replies in markdown fences, and cited ids in the wrong format. The fine-tuned model returns valid JSON on 100% of rows.
+- **Citations:** every evidence id it cites exists in the retrieved evidence.
+- **Usability:** in M10 that means no retries and no hosted fallback for format errors, at $0 per score.
+
+**What fine-tuning did not fix.**
+- **Judgment:** score accuracy did not improve (MAE 1.67 for both).
+- **Abstention:** the fine-tuned model almost never abstains (1 of 60 rows), while the labels abstain on 17. This happens even though 35% of training rows are abstentions.
+- **Per dimension:** its MAE is lowest on feasibility (0.8) and highest on learning (2.2).
+
+**Case where fine-tuning did not help (`ft_026`, differentiation).**
+- *Idea:* "A tool for people who ask: 'Parallel genetic algorithm library for C/C++'".
+- *Evidence:* a Stack Exchange question complaining that no widely used parallel GA library exists.
+- *Label:* 5.0 ("a gap the idea would fill").
+- *Base model:* 5, but in an invalid format.
+- *Fine-tuned model:* **1.0**, reasoning that "the idea is essentially a renamed copy of the existing parallel genetic algorithm library mentioned in [card_493daf825d54#c0]".
+
+The model read the *request* for a library as an *existing product*. The format is perfect and the citation is real, but the judgment is inverted. With 216 training rows, the model has learned the output contract much better than the rubric's meaning. That is why M10 keeps schema validation, and why the verdict never depends on one model's score alone: the critic (M12) and the deterministic gates (M11) still apply.
 
 ## Limitations
 - The free-tier daily token caps and the Gemini outages on 2026-12-05 meant the dataset was drafted by several hosted models rather than one, so the label style varies slightly. Each row records its drafter. All 300 planned rows were produced.
