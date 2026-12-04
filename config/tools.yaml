@@ -14,7 +14,11 @@ domains:
   api.stackexchange.com:      {min_interval_s: 0.5,  robots: false}
 # LLM proxy (POST /llm): agents never hold the key and never reach the internet themselves.
 llm:
+  # Tried in order. On 429 / 5xx / timeout the next provider with a key is used (fallback is counted).
   providers:
-    groq: {base_url: "https://api.groq.com/openai/v1", usd_per_mtok_in: 0.15, usd_per_mtok_out: 0.60}  # gpt-oss-120b list price
+    - {name: groq, base_url: "https://api.groq.com/openai/v1", key_env: LLM_API_KEY, model_env: LLM_MODEL,
+       default_model: openai/gpt-oss-120b, usd_per_mtok_in: 0.15, usd_per_mtok_out: 0.60, retries: 2}
+    - {name: gemini, base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key_env: GEMINI_API_KEY,
+       model_env: GEMINI_MODEL, default_model: gemini-2.0-flash, usd_per_mtok_in: 0.10, usd_per_mtok_out: 0.40, retries: 4}
   max_tokens: 2500
   timeout_s: 90

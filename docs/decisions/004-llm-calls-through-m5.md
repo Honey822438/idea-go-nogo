@@ -24,3 +24,10 @@ on Groq (`llama-3.3-70b-versatile` is no longer available on our key).
 One key in one Secret; NetworkPolicy unchanged. M5 becomes a dependency of every agent
 (single point of failure, so it gets 2 replicas on Kubernetes). Its `/metrics` now also
 show LLM calls, tokens and cost.
+
+## Update 2026-12-05: provider chain
+Groq's free tier allows 8,000 tokens/min, and one Validate run needs ~5-6k. `config/tools.yaml` now lists
+providers in order: Groq (`openai/gpt-oss-120b`, 2 retries) then Google Gemini (`gemini-2.0-flash`,
+OpenAI-compatible endpoint, key `GEMINI_API_KEY`). On 429 / 5xx / timeout M5 moves to the next provider
+that has a key; 4xx errors do not fall back. Replies carry `provider` and `fallback`, and `/metrics`
+counts `llm_fallbacks`. Scores record the model that produced them, so mixed-provider runs stay auditable.
