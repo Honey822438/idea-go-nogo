@@ -87,7 +87,12 @@ def _to_score(dim: str, raw: Any, allowed: set[str], feats: dict[str, float]) ->
     if not isinstance(raw, dict):
         raise ValueError(f"missing dimension {dim}")
     cited = [str(i).strip(" []`'\"") for i in raw.get("evidence_ids") or []]
-    ids = list(dict.fromkeys(i for i in cited if i in allowed))  # drop invented ids
+    by_card: dict[str, str] = {}
+    for a in sorted(allowed):
+        by_card.setdefault(a.split("#")[0], a)
+    # A bare card id is mapped to that card's retrieved chunk; anything not retrieved is dropped.
+    mapped = [i if i in allowed else by_card.get(i, "") for i in cited]
+    ids = [i for i in dict.fromkeys(mapped) if i]
     s = raw.get("score")
     if s is None or not ids:
         why = "model abstained" if s is None else f"cited ids not in retrieved evidence: {cited[:3]}"

@@ -120,3 +120,11 @@ async def test_provider_json_failure_is_retried():
     ctx = Ctx("r", httpx.AsyncClient(transport=httpx.MockTransport(h)))
     scores, _ = await scorers.run_scorer(ctx, "competition_scorer", ["competition"], "idea", ITEMS)
     assert len(calls) == 2 and scores[0].score == 3.5
+
+
+@pytest.mark.asyncio
+async def test_bare_card_id_maps_to_retrieved_chunk():
+    raw = {"scores": {"risk": {"score": 4, "confidence": 0.8, "evidence_ids": ["card_aa", "[card_bb#c0]"],
+                               "reason": "x"}}}
+    scores, _ = await scorers.run_scorer(ctx_with([json.dumps(raw)]), "risk_scorer", ["risk"], "idea", ITEMS)
+    assert scores[0].evidence_ids == ["card_aa#c0", "card_bb#c0"]
