@@ -11,6 +11,11 @@ from common.schemas import DimensionScore
 FT_MODEL_URL = os.getenv("FT_MODEL_URL", "")  # llama.cpp / Ollama OpenAI-compatible server, e.g. http://ft-model:8080
 FT_MODEL_NAME = os.getenv("FT_MODEL_NAME", "scorer-lora@v1")
 HOSTED_NAME = "hosted:" + os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+# Zero-shot models (hosted fallback, base model) are not trained on the output format, so they get it spelled out.
+# The fine-tuned model sees exactly the training prompt.
+SHAPE = ('\nReply with one JSON object exactly in this shape: {"score": number 0-5 in steps of 0.5, or null to '
+         'abstain, "confidence": number 0-1, "evidence_ids": ["card_<id>#c<n>", ...] copied exactly from the '
+         'EVIDENCE brackets, "reason": "one or two sentences citing the ids"}')
 STATS = {"scores": 0, "ft_ok": 0, "ft_invalid": 0, "ft_unavailable": 0, "fallbacks": 0, "abstained": 0}
 
 
@@ -77,7 +82,7 @@ async def score(ctx: Ctx, dim: str, rubric_version: str, rubric_text: str, idea:
     STATS["fallbacks"] += 1
     await ctx.trace("scorer", "decision", input=f"{dim} fallback to hosted", error=f"fallback: {why}")
     try:
-        out = await ctx.llm("scorer_hosted", system, user, max_tokens=1200)
+        out = await ctx.llm("scorer_hosted", system + SHAPE, user, max_tokens=1200)
         return validate(dim, parse_json(out["content"]), allowed, rv, HOSTED_NAME)
     except (ValueError, KeyError, TypeError, httpx.HTTPError) as e:
         STATS["abstained"] += 1
