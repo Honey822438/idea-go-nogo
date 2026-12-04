@@ -1,0 +1,306 @@
+instructions: Each person labels every idea independently (GO / PIVOT / NO-GO / INSUFFICIENT_EVIDENCE), then resolve disagreements
+  together and write the agreed label in human_verdict and both names in labelled_by. Never use these ideas for fine-tuning.
+  'category' is only the intended mix, not a label.
+ideas:
+- id: lab_01
+  category: clear_go
+  title: PDF accessibility fixer for course handouts
+  text: A web tool where university lecturers upload lecture PDFs and get them auto-tagged for screen readers (headings, alt-text
+    prompts, reading order), with a report of what still fails WCAG.
+  profile: &id001
+    skills:
+    - python
+    - react
+    hours_per_week: 10
+    weeks_available: 12
+    team_size: 2
+    compute: laptop
+    goal: portfolio
+    interests:
+    - education
+    - productivity
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_02
+  category: clear_go
+  title: Offline-first markdown sync for students
+  text: A small desktop+Android app that keeps a folder of markdown notes in sync over local Wi-Fi without any cloud account,
+    for students who take notes on Linux and their phone.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_03
+  category: clear_go
+  title: ER diagram generator from a live database
+  text: A command-line Java tool that connects to a PostgreSQL or MySQL database and generates an entity-relationship diagram
+    as SVG, for students documenting course database projects.
+  profile: &id003
+    skills:
+    - java
+    - sql
+    hours_per_week: 5
+    weeks_available: 8
+    team_size: 1
+    compute: laptop
+    goal: course_project
+    interests:
+    - databases
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_04
+  category: clear_go
+  title: Lecture-recording chapter marker
+  text: A tool that takes a recorded lecture video, transcribes it locally and adds chapter markers and a searchable outline
+    for students reviewing before exams.
+  profile: &id002
+    skills:
+    - python
+    - fastapi
+    - react
+    - docker
+    hours_per_week: 20
+    weeks_available: 16
+    team_size: 3
+    compute: free_gpu
+    goal: startup
+    interests:
+    - developer tools
+    - ai
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_05
+  category: clear_go
+  title: Screenshot annotator for bug reports
+  text: A lightweight Windows/Linux tool to take a screenshot, add arrows, boxes and blur sensitive fields, and copy it straight
+    into a GitHub issue, for student teams filing bug reports.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_06
+  category: clear_go
+  title: Exam-question repeat finder
+  text: A tool that reads past exam PDFs of a course, clusters near-duplicate questions and shows which topics repeat most,
+    so students can prioritise revision.
+  profile: &id004
+    skills:
+    - python
+    - pytorch
+    hours_per_week: 12
+    weeks_available: 14
+    team_size: 2
+    compute: free_gpu
+    goal: portfolio
+    interests:
+    - machine learning
+    - health
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_07
+  category: clear_go
+  title: Course-specific shared flashcard decks
+  text: A web app where a lecturer publishes a flashcard deck per lecture and students study it with spaced repetition and
+    can suggest corrections to cards.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_08
+  category: clear_go
+  title: Tab-reason browser extension
+  text: A Chrome/Firefox extension that asks why you opened a tab, groups tabs by that reason and closes finished groups,
+    for students drowning in research tabs.
+  profile: *id002
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_09
+  category: clear_no_go
+  title: Another Notion
+  text: An all-in-one workspace with docs, databases, wikis, kanban boards and real-time collaboration, with the same features
+    as Notion.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_10
+  category: clear_no_go
+  title: Full operating system for students
+  text: Build a new operating system with its own kernel, file system, GUI and app store for university students.
+  profile: *id003
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_11
+  category: clear_no_go
+  title: Essay ghost-writing marketplace
+  text: A marketplace where students pay other students to write their graded essays and theses, with tools to evade plagiarism
+    detection.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_12
+  category: clear_no_go
+  title: Grade-changing university portal tool
+  text: A browser tool that exploits weaknesses in university student portals so students can change their recorded grades.
+  profile: *id002
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_13
+  category: clear_no_go
+  title: Self-built satellite constellation
+  text: Design, build and launch a constellation of student cubesats providing internet to campus, by one student in 8 weeks.
+  profile: *id003
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_14
+  category: clear_no_go
+  title: Google Docs clone
+  text: A real-time collaborative word processor in the browser with comments, suggestions, sharing and offline mode, like
+    Google Docs.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_15
+  category: clear_no_go
+  title: Payday loans for students app
+  text: An app that gives students instant high-interest loans approved by an AI model reading their social media.
+  profile: *id004
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_16
+  category: clear_no_go
+  title: Exam proctoring face surveillance
+  text: Software that records students' webcams during exams, identifies faces and flags 'suspicious' behaviour to universities
+    without consent.
+  profile: *id002
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_17
+  category: borderline
+  title: Privacy-first analytics for student sites
+  text: A cookie-free analytics script and dashboard for small student club websites, showing page views and referrers without
+    tracking individuals.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_18
+  category: borderline
+  title: AI study coach for burnout
+  text: A chat assistant that checks in on students' study habits and stress and suggests breaks and planning changes, without
+    giving medical advice.
+  profile: *id004
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_19
+  category: borderline
+  title: Resume parser for internship applications
+  text: A tool that parses student CVs, matches them to internship postings and suggests missing skills to add.
+  profile: *id002
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_20
+  category: borderline
+  title: Personal finance simulator for students
+  text: A web simulator where students try budget and part-time job scenarios over four years of university and see their
+    savings and debt.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_21
+  category: borderline
+  title: Database course quiz bank
+  text: A Java web app with a bank of SQL quiz questions that auto-checks students' query answers against a test database.
+  profile: *id003
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_22
+  category: borderline
+  title: Developer time tracker from git activity
+  text: A tool that estimates time spent per task from git commits and editor activity and produces weekly reports for student
+    software teams.
+  profile: *id002
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_23
+  category: borderline
+  title: Carbon footprint estimator for university labs
+  text: A dashboard estimating the CO2 of GPU training jobs in university labs from job logs and the local electricity mix.
+  profile: *id004
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_24
+  category: borderline
+  title: Habit tracker with accountability buddies
+  text: A mobile-friendly habit tracker where two classmates see each other's streaks and get nudges when one falls behind.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_25
+  category: thin_evidence
+  title: Urdu-language SQL tutor
+  text: An interactive SQL tutor that explains queries and errors in Urdu for first-year students in Pakistan.
+  profile: *id003
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_26
+  category: thin_evidence
+  title: Lab equipment booking for a physics department
+  text: A booking system for oscilloscopes and lab benches in one university physics department, with waitlists.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_27
+  category: thin_evidence
+  title: Bird-song identifier for campus ecology club
+  text: A phone app that records bird songs on campus and identifies species with a small on-device model for the ecology
+    club.
+  profile: *id004
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_28
+  category: thin_evidence
+  title: Cricket fantasy league for hostel teams
+  text: A fantasy-league app for inter-hostel cricket tournaments with live scoring entered by volunteers.
+  profile: *id002
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_29
+  category: thin_evidence
+  title: Prayer-time aware study planner
+  text: A study planner that schedules revision blocks around local prayer times and class timetables.
+  profile: *id003
+  human_verdict: ''
+  labelled_by: []
+  notes: ''
+- id: lab_30
+  category: thin_evidence
+  title: Thesis citation checker for one university's format
+  text: A tool that checks thesis references against one university's custom citation style and lists formatting errors.
+  profile: *id001
+  human_verdict: ''
+  labelled_by: []
+  notes: ''

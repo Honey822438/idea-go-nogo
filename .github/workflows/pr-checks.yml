@@ -19,7 +19,7 @@ jobs:
       - run: |
           if [ -d services/verdict/tests ]; then PYTHONPATH=. pytest services/verdict -q; else echo "no tests yet"; fi
       - name: Person A service tests
-        run: for s in tools scouts kb validators ideation orchestrator analyst; do [ -d services/$s/tests ] && d="$d services/$s"; done; [ -d tests ] && d="$d tests"; PYTHONPATH=.:services pytest $d -q
+        run: for s in tools scouts kb validators ideation orchestrator analyst; do [ -d services/$s/tests ] && d="$d services/$s"; done; [ -d tests ] && d="$d tests"; d="$d jobs/evaluation"; PYTHONPATH=.:services pytest $d -q
       - name: Type checks and tests, one service at a time
         run: |
           for service in verdict gateway critic agentops; do
