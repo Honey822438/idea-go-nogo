@@ -28,11 +28,31 @@ services:
 
   tools:
     build: {<<: *build, dockerfile: services/tools/Dockerfile}
-    environment: {GITHUB_TOKEN: "${GITHUB_TOKEN:-}"}
+    environment: {GITHUB_TOKEN: "${GITHUB_TOKEN:-}", LLM_API_KEY: "${LLM_API_KEY:-}"}
 
   scouts:
     build: {<<: *build, dockerfile: services/scouts/Dockerfile}
     depends_on: [tools]
+
+  kb:
+    build: {<<: *build, dockerfile: services/kb/Dockerfile}
+    environment: &kbdb
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ideas}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-ideas}
+    depends_on: {postgres: {condition: service_healthy}}
+
+  analyst:
+    build: {<<: *build, dockerfile: services/analyst/Dockerfile}
+    environment: *kbdb
+    depends_on: {postgres: {condition: service_healthy}}
+
+  validators:
+    build: {<<: *build, dockerfile: services/validators/Dockerfile}
+
+  ideation:
+    build: {<<: *build, dockerfile: services/ideation/Dockerfile}
+
+  orchestrator:
+    build: {<<: *build, dockerfile: services/orchestrator/Dockerfile}
 
   agentops:
     build: {<<: *build, dockerfile: services/agentops/Dockerfile}

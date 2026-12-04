@@ -21,17 +21,34 @@ rules() {
 rules verdict-rules config/verdict.yaml
 rules budget-rules config/budgets.yaml
 rules tools-rules config/tools.yaml
-if [ -n "${GITHUB_TOKEN:-}" ]; then
-  kubectl -n $NS create secret generic tools-secrets --from-literal=GITHUB_TOKEN="$GITHUB_TOKEN"     --dry-run=client -o yaml | kubectl apply -f -
+rules rubric-files rubrics
+
+# keys for the tool layer come from the environment or the untracked .env file
+setting() { { [ -f .env ] && grep -E "^$1=" .env | head -1 | cut -d= -f2- | tr -d '\r"'; } || true; }
+args=()
+for key in LLM_API_KEY LLM_MODEL LLM_PROVIDER GITHUB_TOKEN; do
+  value=${!key:-$(setting $key)}
+  if [ -n "$value" ]; then args+=(--from-literal=$key="$value"); fi
+done
+if [ ${#args[@]} -gt 0 ]; then
+  kubectl -n $NS create secret generic tools-secrets "${args[@]}" --dry-run=client -o yaml | kubectl apply -f -
+else
+  echo "warning: no LLM_API_KEY, scorers will abstain"
 fi
+
+password=$(kubectl -n $NS get secret db-secret -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 -d)
+kubectl -n $NS create secret generic kb-secrets \
+  --from-literal=DATABASE_URL="postgresql://ideas:$password@postgres:5432/ideas" \
+  --dry-run=client -o yaml | kubectl apply -f -
 
 for file in config postgres redis networkpolicy ingress; do
   kubectl apply -f "k8s/$file.yaml"
 done
-kubectl -n $NS rollout status statefulset/postgres --timeout=240s
-for name in verdict critic agentops tools scouts gateway ui; do
+kubectl -n $NS rollout status statefulset/postgres --timeout=300s
+bash scripts/load_kb.sh
+for name in verdict critic agentops tools kb analyst validators ideation orchestrator scouts gateway ui; do
   sed "s/IMAGE_TAG/$TAG/g" "k8s/$name.yaml" | kubectl apply -f -
 done
-for name in verdict critic agentops tools scouts gateway ui; do
-  kubectl -n $NS rollout status "deployment/$name" --timeout=240s
+for name in verdict critic agentops tools kb analyst validators ideation orchestrator scouts gateway ui; do
+  kubectl -n $NS rollout status "deployment/$name" --timeout=420s
 done

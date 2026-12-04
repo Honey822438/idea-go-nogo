@@ -65,10 +65,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [gateway, ui, verdict, critic, agentops, tools, scouts]
+        service: [gateway, ui, verdict, critic, agentops, tools, scouts, kb, analyst, validators, ideation, orchestrator]
     steps:
       - uses: actions/checkout@v4
       - run: docker build -f services/${{ matrix.service }}/Dockerfile -t idea/${{ matrix.service }}:${{ github.sha }} .
+      - name: Knowledge base models work without a network
+        if: matrix.service == 'kb'
+        run: docker run --rm --network none idea/kb:${{ github.sha }} python -c "from src import embed; embed.warm_up()"
       - name: Scan image
         run: >
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1
@@ -81,3 +84,39 @@ jobs:
       - run: >
           docker run --rm -v "$PWD/k8s:/k8s:ro" ghcr.io/yannh/kubeconform:v0.6.7
           -strict -summary -ignore-filename-pattern kind-config.yaml /k8s
+
+  cluster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1.10.0
+        with: { install_only: true, version: v0.25.0 }
+      - run: bash scripts/kind_up.sh
+      - run: bash scripts/build_images.sh ci
+      - run: bash scripts/push_images.sh ci
+      - run: bash scripts/deploy.sh ci
+      - run: bash scripts/smoke_test.sh
+      - run: bash scripts/netpol_test.sh
+      - name: Pods, usage, rollout and rollback
+        run: |
+          ns="-n idea-validator"
+          kubectl get pods $ns -o wide
+          kubectl top pods $ns || true
+          kubectl set image deploy/verdict verdict=idea/verdict:does-not-exist $ns
+          ! kubectl rollout status deploy/verdict $ns --timeout=60s
+          kubectl get pods $ns -l app=verdict
+          kubectl rollout undo deploy/verdict $ns
+          kubectl rollout status deploy/verdict $ns --timeout=120s
+          kubectl rollout history deploy/verdict $ns
+      - name: Diagnostics
+        if: failure()
+        run: |
+          kubectl get pods -A
+          kubectl -n idea-validator describe pods | tail -80
+          for d in gateway orchestrator validators kb analyst tools; do
+            echo "== $d"; kubectl -n idea-validator logs deploy/$d --tail=40 || true
+          done

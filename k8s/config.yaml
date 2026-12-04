@@ -4,6 +4,12 @@ metadata: {name: app-config, namespace: idea-validator}
 data:
   REDIS_URL: redis://redis:6379/0
   ORCHESTRATOR_URL: http://orchestrator:8000
+  TOOLS_URL: http://tools:8000
+  KB_URL: http://kb:8000
+  AGENTOPS_URL: http://agentops:8000
+  ANALYST_URL: http://analyst:8000
+  VALIDATORS_URL: http://validators:8000
+  IDEATION_URL: http://ideation:8000
   VERDICT_URL: http://verdict:8000
   CRITIC_URL: http://critic:8000
   RUBRICS_VERSION: r1

@@ -11,13 +11,27 @@ export default function RunView({ run: initial, pollMs = 2000 }) {
   const [error, setError] = useState("");
   const finished = FINISHED.includes(run.status);
 
+  const active = ["queued", "running"].includes(run.status);
+
+  // reconnects after an answer or approval; the orchestrator replays the run's events
   useEffect(() => {
-    if (FINISHED.includes(initial.status)) return undefined;
+    if (!active) return undefined;
     const controller = new AbortController();
-    streamEvents(initial.run_id, (e) => setEvents((all) => [...all, e]), controller.signal)
-      .catch(() => {});
-    return () => controller.abort();
-  }, [initial]);
+    let timer;
+    async function connect() {
+      const seen = [];
+      await streamEvents(run.run_id, (e) => {
+        seen.push(e);
+        setEvents((all) => (seen.length >= all.length ? [...seen] : all));
+      }, controller.signal).catch(() => {});
+      if (!controller.signal.aborted) timer = setTimeout(connect, pollMs);
+    }
+    connect();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [run.run_id, active, pollMs]);
 
   useEffect(() => {
     if (finished) return undefined;
@@ -41,7 +55,8 @@ export default function RunView({ run: initial, pollMs = 2000 }) {
     }
   }
 
-  const spend = events.reduce((total, e) => total + (e.cost_usd || 0), run.spend_usd || 0);
+  // each event carries the run's total so far
+  const spend = Math.max(run.spend_usd || 0, ...events.map((e) => e.cost_usd || 0));
   const ranked = [...run.cards].sort((a, b) => (b.verdict.score ?? -1) - (a.verdict.score ?? -1));
 
   return (
