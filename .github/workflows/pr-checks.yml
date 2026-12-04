@@ -21,6 +21,8 @@ jobs:
             MYPYPATH="services:services/$service" mypy --explicit-package-bases services/common services/$service/src
             pytest services/$service -q
           done
+      - name: Tool layer and scout tests
+        run: PYTHONPATH=.:services pytest services/tools services/scouts -q
       - name: Retrieval quality gate
         run: |
           if ls eval/retrieval/test_*.py >/dev/null 2>&1; then pytest eval/retrieval -q
@@ -40,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [gateway, ui, verdict, critic, agentops]
+        service: [gateway, ui, verdict, critic, agentops, tools, scouts]
     steps:
       - uses: actions/checkout@v4
       - run: docker build -f services/${{ matrix.service }}/Dockerfile -t idea/${{ matrix.service }}:${{ github.sha }} .

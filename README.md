@@ -11,7 +11,8 @@ code, never from a language model.
 | M11 | `verdict` | Built |
 | M12 | `critic` | Built |
 | M13 | `agentops` | Traces, budgets, registry, dashboard |
-| M3 to M10 | | Not built yet. Discover and Validate return "orchestrator is not available" |
+| M4, M5 | `scouts`, `tools` | Built |
+| M3, M6 to M10 | | Not built yet. Discover and Validate return "orchestrator is not available" |
 
 ## Kubernetes
 Needs Docker, kind, kubectl and Git Bash or Linux.

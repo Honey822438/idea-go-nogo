@@ -20,14 +20,18 @@ rules() {
 }
 rules verdict-rules config/verdict.yaml
 rules budget-rules config/budgets.yaml
+rules tools-rules config/tools.yaml
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  kubectl -n $NS create secret generic tools-secrets --from-literal=GITHUB_TOKEN="$GITHUB_TOKEN"     --dry-run=client -o yaml | kubectl apply -f -
+fi
 
 for file in config postgres redis networkpolicy ingress; do
   kubectl apply -f "k8s/$file.yaml"
 done
 kubectl -n $NS rollout status statefulset/postgres --timeout=240s
-for name in verdict critic agentops gateway ui; do
+for name in verdict critic agentops tools scouts gateway ui; do
   sed "s/IMAGE_TAG/$TAG/g" "k8s/$name.yaml" | kubectl apply -f -
 done
-for name in verdict critic agentops gateway ui; do
+for name in verdict critic agentops tools scouts gateway ui; do
   kubectl -n $NS rollout status "deployment/$name" --timeout=240s
 done

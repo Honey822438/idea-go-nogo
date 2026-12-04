@@ -18,7 +18,7 @@ pipeline {
       steps { withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
         sh '''
           if ! BASE=${SMOKE_BASE:-http://ideas-control-plane} bash scripts/smoke_test.sh; then
-            for name in verdict critic agentops gateway ui; do
+            for name in verdict critic agentops tools scouts gateway ui; do
               kubectl -n idea-validator rollout undo deployment/$name || true
             done
             exit 1
