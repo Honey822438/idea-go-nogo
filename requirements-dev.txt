@@ -13,3 +13,4 @@ PyJWT==2.14.0
 uvicorn==0.32.0
 psycopg[binary]==3.2.3
 pytest-asyncio==0.24.0
+numpy==1.26.4
