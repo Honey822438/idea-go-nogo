@@ -1,4 +1,6 @@
 """M6 knowledge base: hybrid search with filters and rerank; freshness/coverage."""
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import date
 from typing import Any
 
@@ -11,7 +13,13 @@ from . import embed
 from .db import connect, migrate
 from .search import coverage, search
 
-app = FastAPI(title="kb (M6)")
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    embed.warm_up()
+    yield
+
+
+app = FastAPI(title="kb (M6)", lifespan=lifespan)
 _conn = None
 
 
