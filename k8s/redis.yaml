@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: redis, namespace: idea-validator}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata: {labels: {app: redis}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 999}
+      containers:
+        - name: redis
+          image: redis:7.4.1-alpine
+          args: [--save, "", --maxmemory, 100mb, --maxmemory-policy, allkeys-lru]
+          ports: [{containerPort: 6379}]
+          readinessProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 5}
+          livenessProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 10}
+          resources:
+            requests: {cpu: 20m, memory: 64Mi}
+            limits: {cpu: 200m, memory: 128Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: redis, namespace: idea-validator}
+spec:
+  selector: {app: redis}
+  ports: [{port: 6379}]

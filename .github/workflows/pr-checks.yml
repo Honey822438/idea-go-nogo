@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,11 +14,14 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
-      - run: mypy --explicit-package-bases services/common services/verdict/src
-        env: { MYPYPATH: "services:services/verdict" }
-      - run: |
-          if [ -d services/verdict/tests ]; then PYTHONPATH=. pytest services/verdict -q; else echo "no tests yet"; fi
-      - name: Person A service tests
+      - name: Type checks and tests, one service at a time
+        run: |
+          for service in verdict gateway critic agentops; do
+            echo "== $service"
+            MYPYPATH="services:services/$service" mypy --explicit-package-bases services/common services/$service/src
+            pytest services/$service -q
+          done
+      - name: Tool layer and scout tests
         run: PYTHONPATH=.:services pytest services/tools services/scouts services/kb -q
 
   retrieval-gate:
@@ -38,3 +43,34 @@ jobs:
       - run: gh release download kb-snapshot-2026-12-04 -p cards.jsonl.gz -D /tmp/snap
       - run: cd services/kb && PYTHONPATH=../../services:. python -m src.ingest /tmp/snap/cards.jsonl.gz
       - run: PYTHONPATH=.:services:services/kb pytest eval/retrieval -q -s
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci --no-audit --no-fund && npm test && npm run build
+        working-directory: services/ui
+
+  images:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [gateway, ui, verdict, critic, agentops, tools, scouts]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f services/${{ matrix.service }}/Dockerfile -t idea/${{ matrix.service }}:${{ github.sha }} .
+      - name: Scan image
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1
+          image --exit-code 1 --severity CRITICAL --ignore-unfixed idea/${{ matrix.service }}:${{ github.sha }}
+
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: >
+          docker run --rm -v "$PWD/k8s:/k8s:ro" ghcr.io/yannh/kubeconform:v0.6.7
+          -strict -summary -ignore-filename-pattern kind-config.yaml /k8s

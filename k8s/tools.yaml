@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: tools, namespace: idea-validator}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: tools}}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata: {labels: {app: tools}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      containers:
+        - name: tools
+          image: idea/tools:IMAGE_TAG
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          envFrom: [{secretRef: {name: tools-secrets, optional: true}}]
+          readinessProbe:
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          # starting values; replace with figures measured by kubectl top
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts: [{name: rules, mountPath: /app/config, readOnly: true}]
+      volumes: [{name: rules, configMap: {name: tools-rules}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: tools, namespace: idea-validator}
+spec:
+  selector: {app: tools}
+  ports: [{port: 8000, targetPort: 8000}]
