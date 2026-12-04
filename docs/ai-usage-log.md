@@ -11,4 +11,14 @@ Claude Code (claude-opus-5-5) generated the items below. The human fills in "Wha
 | 2026-12-04 | feat/ui | React UI (M1): login, profile, discover, validate, live run view, verdict card, history, component tests, nginx runtime config | |
 | 2026-12-04 | feat/platform | Dockerfiles, Compose, Kubernetes manifests, NetworkPolicy, scripts, Jenkinsfile, CI workflow, README | |
 | 2026-12-04 | feat/integration | Images and manifests for orchestrator, kb, analyst, validators, ideation; knowledge base loading; end-to-end cluster job in CI; budget and live-progress fixes | |
-| 2026-12-05 | feat/eval-platform | Fixed the CI workflow; image and manifest for the scorer; evaluation job and CronJob in k8s with a result check; resource requests and limits from measurements | |
+| 2026-12-02 | feat/tools (M5) | Tool layer: allow-listed fetcher, robots/rate limits, cache, sanitiser, `/llm` proxy with retry-after, tests | |
+| 2026-12-03 | feat/scouts (M4) | HN, GitHub, Dev.to, Stack Exchange scouts calling M5, card normalisation, runner | |
+| 2026-12-03 | feat/kb (M6i, M6) | Ingestion with dedupe/chunk/embed, hybrid search + RRF + rerank, `/coverage`, retrieval eval + CI gate, snapshot restore | |
+| 2026-12-03 | feat/rubrics | Six rubric YAML files and the rubric loader | |
+| 2026-12-04 | feat/validators (M9) | Four scorers, feature computation, citation checks and abstention, `/score_all` | |
+| 2026-12-04 | feat/agents (M3, M7, M8) | Orchestrator state machine with SSE and budgets, niche/gap analysis, generator/skeptic debate | |
+| 2026-12-04 | feat/finetune (M10t, M10) | Dataset generator, QLoRA notebook and config, comparison script, `/score` with hosted fallback | |
+| 2026-12-04 | feat/eval-harness (#22) | Evaluation Job/CronJob, replay, drift report, 30 labelled ideas, confusion matrix | |
+| 2026-12-04 | feat/tools-gemini (#21, #24) | Provider chain with Gemini fallback, `drafted_by` per dataset row | |
+| 2026-12-05 | fix/eval-dockerfile (#25), #23 | Removed COPY of a missing file from the evaluation image | |
+| 2026-12-05 | feat/finetune-dataset | Parallel sharded dataset workers, hand-check export/apply script and instructions, report drafts (KB, AgenticOps, fine-tuning) | |
