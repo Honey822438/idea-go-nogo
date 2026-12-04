@@ -1,0 +1,14 @@
+# M5 tool layer: the only exit to the internet. Hosts not listed are refused.
+# robots: official JSON APIs are not crawled pages; api.github.com's robots.txt
+# disallows all crawlers but its REST API is explicitly offered for programs
+# (see docs/decisions/003-sources-and-robots.md).
+user_agent: "idea-go-nogo-student-project/0.1 (CS4032 coursework)"
+cache_ttl_s: 21600
+timeout_s: 15
+max_bytes: 2000000
+domains:
+  hacker-news.firebaseio.com: {min_interval_s: 0.05, robots: false}
+  hn.algolia.com:             {min_interval_s: 0.2,  robots: false}
+  api.github.com:             {min_interval_s: 0.5,  robots: false, auth_env: GITHUB_TOKEN}
+  dev.to:                     {min_interval_s: 0.4,  robots: true}
+  api.stackexchange.com:      {min_interval_s: 0.5,  robots: false}
