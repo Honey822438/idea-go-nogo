@@ -8,3 +8,4 @@ Claude Code (claude-opus-5-5) generated the items below. The human fills in "Wha
 | 2026-12-04 | feat/verdict-engine | Shared Pydantic schemas, config/verdict.yaml, M11 verdict engine, API, unit tests, DDR-001 draft | |
 | 2026-12-04 | feat/gateway | Gateway (M1) and profile/session/cache (M2): auth, migrations, runs, cache keys, history, challenge, what-if, tests | |
 | 2026-12-04 | feat/critic-agentops | Critic and guardrails (M12), traces, budgets, registry and dashboard (M13), tests | |
+| 2026-12-04 | feat/ui | React UI (M1): login, profile, discover, validate, live run view, verdict card, history, component tests, nginx runtime config | |
