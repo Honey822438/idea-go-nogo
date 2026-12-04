@@ -18,4 +18,5 @@ models/
 traces/*.jsonl
 eval/results/
 data/snapshot/
+*.db
 data/raw/

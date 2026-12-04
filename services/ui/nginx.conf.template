@@ -1,0 +1,27 @@
+server {
+    listen 8000;
+    server_tokens off;
+    root /usr/share/nginx/html;
+
+    location = /health { return 200 "ok"; }
+    location = /ready  { return 200 "ready"; }
+
+    # runtime configuration, filled from environment variables at container start
+    location = /config.js {
+        default_type application/javascript;
+        add_header Cache-Control "no-store";
+        return 200 'window.APP_CONFIG = { apiBase: "${API_BASE}" };';
+    }
+
+    location /api/ {
+        proxy_pass ${GATEWAY_URL}/;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_http_version 1.1;
+        proxy_buffering off;
+        proxy_read_timeout 300s;
+    }
+
+    location / {
+        try_files $uri /index.html;
+    }
+}

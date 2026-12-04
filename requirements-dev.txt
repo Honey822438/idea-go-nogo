@@ -6,4 +6,10 @@ types-PyYAML==6.0.12.20240917
 pytest==8.3.3
 ruff==0.7.2
 mypy==1.13.0
+sqlalchemy==2.0.36
+alembic==1.14.0
+redis==5.2.0
+PyJWT==2.14.0
+uvicorn==0.32.0
+psycopg[binary]==3.2.3
 pytest-asyncio==0.24.0

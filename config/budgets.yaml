@@ -1,0 +1,8 @@
+# Caps per run. Over any cap the run stops and asks the user for approval.
+tokens: 60000
+pages: 40
+steps: 60
+cost_usd: 0.25
+# one approval raises every cap by this share of its original value
+approval_increase: 0.5
+max_approvals: 2
