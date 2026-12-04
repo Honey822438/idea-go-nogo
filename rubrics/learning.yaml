@@ -1,0 +1,22 @@
+dimension: learning
+version: 1
+scale: 0-5   # higher is better: 5 = teaches skills the student wants and shows well on a CV
+question: "Does building this teach skills the student wants (profile.interests, profile.goal) and show well on a CV?"
+inputs: [profile.skills, profile.interests, profile.goal]
+anchors:
+  5: "Uses 2+ in-demand skills the student wants to learn, produces a demoable product, matches the stated interest."
+  4: "Uses one wanted skill plus solid engineering; demoable."
+  3: "Mostly practises existing skills; moderately demoable."
+  2: "Little new learning; mostly CRUD or configuration."
+  1: "Learning is unrelated to the student's goal."
+  0: "Nothing to learn or show (e.g. reselling or a no-code template)."
+features: [new_wanted_skills, demoable, matches_interest]
+output_schema: score, confidence, evidence_ids, reason
+notes: "Evidence ids point to cards showing the stack/skills similar products use."
+examples:
+  - {input: "RAG note search for a student wanting AI + backend", expected: {score: 5, evidence_ids: ["card_4f65e2e3b31e#c1"]}}
+  - {input: "Privacy analytics for a student wanting data engineering", expected: {score: 4, evidence_ids: ["card_1e81692bf31f#c0"]}}
+  - {input: "Habit tracker for a react student", expected: {score: 3, evidence_ids: ["card_18b471c94248#c0"]}}
+  - {input: "Invoice CRUD app", expected: {score: 2, evidence_ids: ["card_0c5c5c0ad8be#c0"]}}
+  - {input: "Recipe site for a student wanting embedded systems", expected: {score: 1, evidence_ids: ["card_006203783dcb#c0"]}}
+  - {input: "Re-hosting an existing open-source tool unchanged", expected: {score: 0, evidence_ids: ["card_f791d596ac04#c0"]}}

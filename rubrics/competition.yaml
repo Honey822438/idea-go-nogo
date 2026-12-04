@@ -1,0 +1,23 @@
+dimension: competition
+version: 1
+scale: 0-5   # higher is better: 5 = few or weak direct competitors
+question: "How crowded is the space with direct competitors doing the same thing for the same users?"
+anchors:
+  5: "No direct competitor found in the evidence; only indirect or partial alternatives."
+  4: "One or two direct competitors, small or inactive (few stars, old launch, no traction)."
+  3: "Three to five direct competitors, none dominant."
+  2: "Many direct competitors, or one well-adopted product covering the main use case."
+  1: "Several mature, popular products (thousands of stars or well-known) do exactly this."
+  0: "Saturated: a dominant free product plus many clones."
+features: [n_direct_competitors, max_stars, n_recent_launches]
+output_schema: score, confidence, evidence_ids, reason
+rules:
+  - "Only cards in the evidence count as competitors. Never name a competitor that is not in the evidence."
+  - "Every competitor named in the reason must have its evidence id cited."
+examples:
+  - {input: "Accessibility checker for PDFs in Urdu; evidence shows only generic WCAG checkers", expected: {score: 5, evidence_ids: ["card_e9d0ac3eb898#c0"]}}
+  - {input: "Hardware-free music theory drill app; one small GitHub repo", expected: {score: 4, evidence_ids: ["card_5fb5ea016400#c0"]}}
+  - {input: "Personal finance simulator; 4 Show HN launches", expected: {score: 3, evidence_ids: ["card_3f26748004ff#c0", "card_a1b84a6aaf0e#c0", "card_87951a4242d6#c0"]}}
+  - {input: "Privacy-friendly web analytics; several launched products", expected: {score: 2, evidence_ids: ["card_3647359d0900#c0", "card_1e81692bf31f#c0", "card_4bdf5d0f38c8#c0"]}}
+  - {input: "Open source workflow automation; n8n plus several alternatives", expected: {score: 1, evidence_ids: ["card_f791d596ac04#c0", "card_efca00f865b9#c0"]}}
+  - {input: "Generic whiteboard drawing tool; excalidraw and many clones", expected: {score: 0, evidence_ids: ["card_be38ee508890#c0"]}}
