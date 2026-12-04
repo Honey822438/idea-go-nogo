@@ -23,7 +23,7 @@ Regenerate with `python jobs/finetune/handcheck.py export` (rows already marked 
 
 Rules of thumb: never add a competitor that is not in the evidence. A draft that cites no ids but gives a score is wrong: set the score to `null` or cite the right ids.
 
-Budget about 1–2 minutes per row, so about 45 minutes each.
+Budget about 2 minutes per row (an hour each); check the evidence ids first, then the score.
 
 ## When both files are done
 ```bash
