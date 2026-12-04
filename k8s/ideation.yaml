@@ -31,7 +31,7 @@ spec:
             timeoutSeconds: 5
           # starting values; replace with figures measured by kubectl top
           resources:
-            requests: {cpu: 50m, memory: 128Mi}
+            requests: {cpu: 25m, memory: 128Mi}
             limits: {cpu: 500m, memory: 384Mi}
 ---
 apiVersion: v1

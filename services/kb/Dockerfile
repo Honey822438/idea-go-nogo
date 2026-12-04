@@ -9,6 +9,8 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 RUN useradd -m -u 10001 app
 WORKDIR /app
 COPY --from=build /install /usr/local
+# fastembed pins a Pillow release with critical vulnerabilities; only text models are used here
+RUN pip install --no-cache-dir --no-deps pillow==13.0.0
 COPY services/common ./common
 COPY services/kb/src ./src
 # the cluster has no internet access for this pod, so the models are baked into the image

@@ -9,6 +9,13 @@ from fastapi import HTTPException
 from src.settings import Settings
 
 
+def _detail(response: httpx.Response) -> str:
+    try:
+        return str(response.json()["detail"])
+    except (ValueError, KeyError, TypeError):
+        return "not possible in the current state"
+
+
 class Upstream:
     def __init__(self, settings: Settings, transport: httpx.BaseTransport | None = None) -> None:
         self.settings = settings
@@ -19,6 +26,10 @@ class Upstream:
             response = self.client.request(method, url, json=body)
             response.raise_for_status()
             return dict(response.json())
+        except httpx.HTTPStatusError as error:
+            if error.response.status_code == 409:  # a wrong-time request, not an outage
+                raise HTTPException(409, _detail(error.response)) from error
+            raise HTTPException(503, f"{name} is not available") from error
         except (httpx.HTTPError, ValueError) as error:
             raise HTTPException(503, f"{name} is not available") from error
 

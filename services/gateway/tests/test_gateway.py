@@ -24,6 +24,7 @@ class FakeServices:
         self.started: list[dict] = []
         self.supported = True
         self.orchestrator_down = False
+        self.wrong_time = False
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         host, path = request.url.host, request.url.path
@@ -40,6 +41,8 @@ class FakeServices:
             source = body["base"] if path == "/whatif" else body
             version = source["version"] + (1 if path == "/whatif" else 0)
             return httpx.Response(200, json=verdict({**source, "version": version}))
+        if self.wrong_time and path.endswith("/approve"):
+            return httpx.Response(409, json={"detail": "run is not waiting for approval"})
         if self.orchestrator_down:
             return httpx.Response(500)
         if request.method == "POST":
@@ -232,3 +235,15 @@ def test_users_cannot_see_each_other(setup):
     assert client.get(f"/runs/{run['run_id']}", headers=other).status_code == 404
     idea_id = run["cards"][0]["verdict"]["idea_id"]
     assert client.get(f"/ideas/{idea_id}/versions", headers=other).status_code == 404
+
+
+def test_orchestrator_conflict_is_passed_through(setup):
+    client, services = setup
+    headers = login(client)
+    client.put("/profile", json=PROFILE, headers=headers)
+    run = client.post("/validate", json=IDEA, headers=headers).json()
+    services.wrong_time = True
+    path = f"/runs/{run['run_id']}/approve"
+    reply = client.post(path, json={"approved": True}, headers=headers)
+    assert reply.status_code == 409
+    assert reply.json()["detail"] == "run is not waiting for approval"
