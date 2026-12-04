@@ -23,10 +23,26 @@ jobs:
           done
       - name: Tool layer and scout tests
         run: PYTHONPATH=.:services pytest services/tools services/scouts services/kb -q
-      - name: Retrieval quality gate
-        run: |
-          if ls eval/retrieval/test_*.py >/dev/null 2>&1; then pytest eval/retrieval -q
-          else echo "::warning::retrieval gate not added yet"; fi
+
+  retrieval-gate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.7.4-pg16
+        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci, POSTGRES_DB: ideas }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ci" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ideas
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt -r services/kb/requirements.txt
+      - run: gh release download kb-snapshot-2026-12-04 -p cards.jsonl.gz -D /tmp/snap
+      - run: cd services/kb && PYTHONPATH=../../services:. python -m src.ingest /tmp/snap/cards.jsonl.gz
+      - run: PYTHONPATH=.:services:services/kb pytest eval/retrieval -q -s
 
   ui:
     runs-on: ubuntu-latest
