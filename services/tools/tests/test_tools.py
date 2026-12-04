@@ -70,3 +70,31 @@ async def _nosleep(_):
 def test_clean_text_keeps_normal_text():
     t, n = clean_text("Export to CSV is slow &amp; buggy")
     assert t == "Export to CSV is slow & buggy" and n == 0
+
+
+@pytest.mark.asyncio
+async def test_llm_proxy_counts_cost_and_retries(monkeypatch):
+    from services.tools.src.llm import LLMProxy
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    monkeypatch.setattr("asyncio.sleep", _nosleep)
+    calls = []
+
+    def h(req):
+        calls.append(1)
+        if len(calls) == 1:
+            return httpx.Response(429, json={})
+        return httpx.Response(200, json={"model": "m", "choices": [{"message": {"content": "{}"}}],
+                                         "usage": {"prompt_tokens": 1000, "completion_tokens": 100}})
+    cfg = {"llm": {"providers": {"groq": {"base_url": "https://x", "usd_per_mtok_in": 1, "usd_per_mtok_out": 2}},
+                   "max_tokens": 100, "timeout_s": 5}}
+    p = LLMProxy(cfg, httpx.AsyncClient(transport=httpx.MockTransport(h)))
+    out = await p.chat([{"role": "user", "content": "hi"}], 50, True)
+    assert len(calls) == 2 and out["cost_usd"] == 0.0012 and p.stats["llm_calls"] == 1
+
+
+@pytest.mark.asyncio
+async def test_llm_without_key_is_refused(monkeypatch):
+    from services.tools.src.llm import LLMProxy
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    with pytest.raises(Refused):
+        await LLMProxy({"llm": {"providers": {"groq": {}}, "max_tokens": 1, "timeout_s": 1}}).chat([], 1, True)
