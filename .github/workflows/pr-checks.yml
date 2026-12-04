@@ -12,5 +12,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
+      - run: mypy --explicit-package-bases services/common services/verdict/src
+        env: { MYPYPATH: "services:services/verdict" }
       - run: |
           if [ -d services/verdict/tests ]; then PYTHONPATH=. pytest services/verdict -q; else echo "no tests yet"; fi

@@ -5,3 +5,4 @@ Claude Code (claude-opus-5-5) generated the items below. The human fills in "Wha
 | Date | Commit/PR | What AI generated | What we changed and why |
 |---|---|---|---|
 | 2026-12-02 | feat/skeleton | Repo skeleton: folder layout, .gitignore, .env.example, README, CI workflow stub, DDR template | |
+| 2026-12-04 | feat/verdict-engine | Shared Pydantic schemas, config/verdict.yaml, M11 verdict engine, API, unit tests, DDR-001 draft | |
