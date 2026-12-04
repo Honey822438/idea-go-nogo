@@ -46,12 +46,31 @@ Trains Qwen2.5-1.5B-Instruct (QLoRA, Unsloth) on 240 rows (split by idea). At th
 `preds_finetuned.jsonl`, `preds_base.jsonl` and the GGUF. Weights are never committed (release asset).
 """),
         code("""
-# Current Unsloth pulls matching trl/transformers. Ignore pip's "dependency conflicts" warnings about
-# protobuf / google-cloud packages: they are unrelated Colab packages and do not affect training.
-!pip -q install --upgrade unsloth
+# One install cell. Unsloth and its stack first, then pin protobuf back into the range Colab's Google packages need.
+!pip install -q -U unsloth unsloth_zoo transformers trl peft accelerate bitsandbytes pyyaml
+!pip install -q "protobuf>=5.29.1,<7"
+"""),
+        code("""
+# Clean clone on every run. The repo is private: add a GH_TOKEN secret (key icon) to clone; without it the
+# embedded copy of the data below is used.
+%cd /content
+!rm -rf repo
+try:
+    from google.colab import userdata
+    _tok = userdata.get('GH_TOKEN')
+except Exception:
+    _tok = ''
+_url = f'https://x-access-token:{_tok}@github.com/Honey822438/idea-go-nogo.git' if _tok else 'https://github.com/Honey822438/idea-go-nogo.git'
+!git clone -q {_url} repo || echo "clone failed - using the embedded data"
+del _tok, _url
+import os
+os.makedirs('repo/jobs/finetune', exist_ok=True)
+%cd /content/repo/jobs/finetune
 """),
         code("import base64, gzip, os\nFILES = " + json.dumps(files, indent=0) + """
-for name, b in FILES.items():
+for name, b in FILES.items():   # embedded fallback: only written when the clone did not provide the file
+    if os.path.exists(name):
+        continue
     os.makedirs(os.path.dirname(name) or '.', exist_ok=True)
     open(name, 'wb').write(gzip.decompress(base64.b64decode(b)))
 print({n: os.path.getsize(n) for n in FILES})
@@ -115,22 +134,26 @@ def predict(m, t, name, shape=False):
 predict(model, tok, 'finetuned')
 """),
         code("""
-# Export before loading the base model (GPU memory). Merged 16-bit + GGUF q4_k_m for llama.cpp (M10).
-model.save_pretrained_gguf('scorer-gguf', tok, quantization_method=cfg['export']['gguf'])
-import glob; print(glob.glob('scorer-gguf*') + glob.glob('scorer-gguf/*'))
-"""),
-        code("""
 # Base model predictions for the comparison table
 base, btok = FastLanguageModel.from_pretrained(cfg['base_model'], max_seq_length=cfg['max_seq_length'], load_in_4bit=True)
 FastLanguageModel.for_inference(base)
 predict(base, btok, 'base', shape=True)
 """),
         code("""
+# Download the predictions first, in their own cell, so they are safe even if the export runs out of memory.
+from google.colab import files
+files.download('preds_finetuned.jsonl'); files.download('preds_base.jsonl')
+"""),
+        code("""
+# Export the fine-tuned model as GGUF q4_k_m for llama.cpp (M10). Never commit it: publish it as a release asset.
+model.save_pretrained_gguf('scorer-gguf', tok, quantization_method=cfg['export']['gguf'])
+import glob; print(glob.glob('scorer-gguf*') + glob.glob('scorer-gguf/*') + glob.glob('*.gguf'))
+"""),
+        code("""
 from google.colab import files
 import glob
-files.download('preds_finetuned.jsonl'); files.download('preds_base.jsonl')
 for g in glob.glob('scorer-gguf*/*.gguf') + glob.glob('*.gguf'):
-    print('downloading', g); files.download(g)   # ~1 GB; or upload it to a GitHub release from here
+    print('downloading', g); files.download(g)   # ~1 GB
 """),
     ]
     nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"},

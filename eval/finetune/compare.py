@@ -58,7 +58,7 @@ def metrics(name: str, labels: dict) -> dict:
             "within_1": round(within / len(errs), 2) if errs else None, "valid_json": round(valid / n, 2) if n else None,
             "abstain_agreement": round(abstain_agree / valid, 2) if valid else None,
             "real_evidence_ids": round(real_ids / total_ids, 2) if total_ids else None,
-            "latency_ms_p50": sorted(lat)[len(lat) // 2] if lat else None,
+            "latency_ms_p50": round(sorted(lat)[len(lat) // 2]) if lat else None,
             "cost_per_score_usd": round(cost / n, 6) if n else None}
 
 
