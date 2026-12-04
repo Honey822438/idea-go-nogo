@@ -5,17 +5,22 @@ NO-GO / INSUFFICIENT_EVIDENCE verdict on an idea (Validate). The verdict comes f
 code, never from a language model.
 
 ## What runs today
-| Module | Service | State |
-|---|---|---|
-| M1, M2 | `ui`, `gateway` | Built |
-| M11 | `verdict` | Built |
-| M12 | `critic` | Built |
-| M13 | `agentops` | Traces, budgets, registry, dashboard |
-| M4, M5 | `scouts`, `tools` | Built |
-| M3, M6 to M10 | | Not built yet. Discover and Validate return "orchestrator is not available" |
+| Module | Service |
+|---|---|
+| M1, M2 | `ui`, `gateway` |
+| M3 | `orchestrator` |
+| M4, M5 | `scouts`, `tools` |
+| M6, M6i | `kb` |
+| M7, M8, M9 | `analyst`, `ideation`, `validators` |
+| M10 | Not served yet: scorers call the hosted model through M5. Fine-tuning scripts are in `jobs/finetune/` |
+| M11, M12, M13 | `verdict`, `critic`, `agentops` |
+
+Set `LLM_API_KEY` in `.env` before deploying; without it every scorer abstains and the verdict is
+INSUFFICIENT_EVIDENCE.
 
 ## Kubernetes
-Needs Docker, kind, kubectl and Git Bash or Linux.
+Needs Docker, kind, kubectl, the GitHub CLI (to download the knowledge base snapshot) and Git
+Bash or Linux.
 
 ```bash
 bash scripts/kind_up.sh                    # cluster with Calico, ingress, metrics-server

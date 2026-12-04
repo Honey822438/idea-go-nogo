@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: validators, namespace: idea-validator}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: validators}}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata: {labels: {app: validators}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      containers:
+        - name: validators
+          image: idea/validators:IMAGE_TAG
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          envFrom:
+            - configMapRef: {name: app-config}
+          readinessProbe:
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          # starting values; replace with figures measured by kubectl top
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          volumeMounts: [{name: rubrics, mountPath: /app/rubrics, readOnly: true}]
+      volumes: [{name: rubrics, configMap: {name: rubric-files}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: validators, namespace: idea-validator}
+spec:
+  selector: {app: validators}
+  ports: [{port: 8000, targetPort: 8000}]

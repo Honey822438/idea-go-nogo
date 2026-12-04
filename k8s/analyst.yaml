@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: analyst, namespace: idea-validator}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: analyst}}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata: {labels: {app: analyst}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      containers:
+        - name: analyst
+          image: idea/analyst:IMAGE_TAG
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          envFrom:
+            - configMapRef: {name: app-config}
+            - secretRef: {name: kb-secrets}
+          startupProbe:
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          # starting values; replace with figures measured by kubectl top
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 1, memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: analyst, namespace: idea-validator}
+spec:
+  selector: {app: analyst}
+  ports: [{port: 8000, targetPort: 8000}]

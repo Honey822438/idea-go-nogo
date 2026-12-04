@@ -12,6 +12,7 @@ COPY --from=build /install /usr/local
 COPY services/common ./common
 COPY services/agentops/src ./src
 COPY config/budgets.yaml ./config/budgets.yaml
+COPY rubrics ./rubrics
 RUN mkdir /app/traces && chown app /app/traces
 USER 10001
 ENV PYTHONUNBUFFERED=1

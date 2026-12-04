@@ -41,10 +41,10 @@ def test_bad_run_id_is_refused(client):
 
 def test_budget_stops_then_approval_raises_the_cap(client):
     assert spend(client, steps=60)["allowed"]
-    over = spend(client, steps=1)
+    over = spend(client, steps=61)
     assert not over["allowed"] and over["needs_approval"] and over["exceeded"] == ["steps"]
     assert client.post("/budget/approve", json={"run_id": "run_1"}).json()["limits"]["steps"] == 90
-    assert spend(client, steps=1)["usage"]["steps"] == 61
+    assert spend(client, steps=61)["usage"]["steps"] == 61
 
 
 def test_approvals_are_bounded(client):

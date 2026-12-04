@@ -105,13 +105,11 @@ class Budgets:
         self.runs[run_id] = {"usage": usage.model_dump(), "approvals": approvals}
         self.path.write_text(json.dumps(self.runs), encoding="utf-8")
 
-    def spend(self, run_id: str, extra: Usage) -> BudgetState:
-        """Ask before spending: refused spend is not recorded."""
+    def spend(self, run_id: str, total: Usage) -> BudgetState:
+        """Ask before spending. `total` is the run so far plus the next step; refused totals are
+        not recorded."""
         with self.lock:
-            usage, approvals = self._entry(run_id)
-            total = Usage(
-                **{n: getattr(usage, n) + getattr(extra, n) for n in Usage.model_fields}
-            )
+            _, approvals = self._entry(run_id)
             state = self._state(total, approvals)
             if state.allowed:
                 self._save(run_id, total, approvals)

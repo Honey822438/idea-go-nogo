@@ -18,6 +18,8 @@ Each `data:` line is one JSON object; the stream ends when the run finishes or n
  "message": "found 6 cards", "cost_usd": 0.0004, "status": "running"}
 ```
 
+`cost_usd` is the run's total so far. `/budget/check` also takes run totals.
+
 ## Completed runs
 - Each `VerdictCard` holds the exact `VerdictRequest` sent to M11, M11's `Verdict`, and the
   `EvidenceItem`s behind the scores. Challenge and what-if need all three.
