@@ -22,3 +22,7 @@ Claude Code (claude-opus-5-5) generated the items below. The human fills in "Wha
 | 2026-12-04 | feat/tools-gemini (#21, #24) | Provider chain with Gemini fallback, `drafted_by` per dataset row | |
 | 2026-12-05 | fix/eval-dockerfile (#25), #23 | Removed COPY of a missing file from the evaluation image | |
 | 2026-12-05 | feat/finetune-dataset | Parallel sharded dataset workers, hand-check export/apply script and instructions, report drafts (KB, AgenticOps, fine-tuning) | |
+| 2026-12-05 | feat/scorer-serving (#28) | llama.cpp ft-model Deployment, model-import Job and script, fallback-only test, serving runbook | |
+| 2026-12-05 | feat/finetune-eval (#31) | Output-shape fix for zero-shot scoring, hosted prediction script, comparison table additions | |
+| 2026-12-05 | feat/labelled-tuning-tools (#32) | Resumable labelled-set runner, one-command threshold tuning | |
+| 2026-12-05 | docs/report-a | DDR-005, DDR-006, README section for Person A services, AgenticOps worked example, screenshot checklist | |

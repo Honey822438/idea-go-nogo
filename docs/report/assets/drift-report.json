@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T01:56:10.305626",
+  "freshness": {
+    "by_source": {
+      "devto": {
+        "cards": 698,
+        "last_30d": 102,
+        "last_180d": 339,
+        "median_age_days": 196,
+        "last_fetched": "2026-12-04"
+      },
+      "github": {
+        "cards": 700,
+        "last_30d": 46,
+        "last_180d": 203,
+        "median_age_days": 311,
+        "last_fetched": "2026-12-04"
+      },
+      "hackernews": {
+        "cards": 713,
+        "last_30d": 2,
+        "last_180d": 43,
+        "median_age_days": 1743,
+        "last_fetched": "2026-12-04"
+      },
+      "stackexchange": {
+        "cards": 500,
+        "last_30d": 0,
+        "last_180d": 0,
+        "median_age_days": 4637,
+        "last_fetched": "2026-12-04"
+      }
+    },
+    "total_cards": 2611,
+    "last_ingestion": {
+      "run_id": "ing_d7b9d2ad",
+      "sources": "-",
+      "added": 0,
+      "dropped": 2639,
+      "at": "2026-12-04 17:51:40.724113+00:00"
+    }
+  },
+  "coverage": {
+    "niches": 24,
+    "by_status": {
+      "saturated": 5,
+      "flat": 10,
+      "rising": 9
+    },
+    "thin_niches_lt20_cards": [],
+    "top": [
+      {
+        "name": "accessibility / developer / devtools",
+        "cards": 186,
+        "status": "saturated",
+        "slope": -0.049
+      },
+      {
+        "name": "automation / open-source / fast",
+        "cards": 163,
+        "status": "saturated",
+        "slope": -0.065
+      },
+      {
+        "name": "today / challenge / dev",
+        "cards": 154,
+        "status": "saturated",
+        "slope": -0.086
+      },
+      {
+        "name": "world / but / don",
+        "cards": 154,
+        "status": "saturated",
+        "slope": -0.001
+      },
+      {
+        "name": "macos / windows / open-source",
+        "cards": 153,
+        "status": "saturated",
+        "slope": -0.042
+      },
+      {
+        "name": "health / data / tracker",
+        "cards": 141,
+        "status": "flat",
+        "slope": 0.001
+      },
+      {
+        "name": "financial / trading / market",
+        "cards": 141,
+        "status": "rising",
+        "slope": 0.074
+      },
+      {
+        "name": "education / educational / students",
+        "cards": 128,
+        "status": "rising",
+        "slope": 0.135
+      },
+      {
+        "name": "agent / agents / coding",
+        "cards": 126,
+        "status": "flat",
+        "slope": -0.063
+      },
+      {
+        "name": "agents / coding / agent",
+        "cards": 126,
+        "status": "flat",
+        "slope": -0.095
+      }
+    ]
+  },
+  "verdicts": {
+    "note": "no eval runs yet"
+  },
+  "card_change": {
+    "devto": 0,
+    "github": 0,
+    "hackernews": 0,
+    "stackexchange": 0
+  }
+}
