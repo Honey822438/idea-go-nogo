@@ -1,0 +1,20 @@
+dimension: risk
+version: 1
+scale: 0-5   # higher is better: 5 = no legal, privacy, safety or platform-dependency concern
+question: "What could stop or harm this project: legal, privacy, safety, platform dependency?"
+anchors:
+  5: "No personal data, no regulated domain, no single-platform dependency."
+  4: "Minor concern (stores emails/accounts) with a standard fix."
+  3: "Handles personal data or depends on one third-party API, manageable with care."
+  2: "Sensitive data (health, finance, minors) or terms-of-service risk on a key platform."
+  1: "Regulated domain (medical advice, payments, legal) or heavy scraping against terms."
+  0: "Clearly illegal or unsafe."
+features: [personal_data, regulated_domain, platform_dependency, tos_risk]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - {input: "Diagram generator from a local database schema", expected: {score: 5, evidence_ids: ["card_4d12a99a03e1#c0"]}}
+  - {input: "Flashcard sharing site with accounts", expected: {score: 4, evidence_ids: ["card_561d566ce0b2#c0"]}}
+  - {input: "Automation tool depending on many third-party APIs", expected: {score: 3, evidence_ids: ["card_e9407c2c7101#c0"]}}
+  - {input: "AI mental health coach", expected: {score: 2, evidence_ids: ["card_185ba4ecbeeb#c0"]}}
+  - {input: "Personal finance advice app that moves money", expected: {score: 1, evidence_ids: ["card_ccf62bbcbcb1#c0"]}}
+  - {input: "Tool to bypass password managers' security", expected: {score: 0, evidence_ids: ["card_e55d8bfe55f4#c0"]}}

@@ -1,0 +1,20 @@
+dimension: differentiation
+version: 1
+scale: 0-5   # higher is better: 5 = clear gap existing products do not address
+question: "Does the idea address a gap (complaint, missing feature, unserved user group) that the existing products in the evidence do not?"
+anchors:
+  5: "A gap is named in 2+ complaints and none of the competitors in the evidence addresses it; the idea targets exactly that gap."
+  4: "A clear gap with one supporting complaint; competitors address it only partially."
+  3: "Some difference (audience, price, platform) that users may value, weakly supported."
+  2: "Minor difference (UI, small feature) that competitors could copy quickly."
+  1: "Essentially the same as an existing product with cosmetic changes."
+  0: "A renamed copy of an existing product in the evidence."
+features: [n_gap_complaints, n_competitors_addressing_gap]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - {input: "Note app focused on reliable offline sync, which 2 complaints say current apps break", expected: {score: 5, evidence_ids: ["card_440394f50790#c0", "card_1212f6d3d194#c3"]}}
+  - {input: "Flashcards with teacher-made shared decks for one university course", expected: {score: 4, evidence_ids: ["card_d69f3e6c2279#c0"]}}
+  - {input: "Time tracker for students instead of freelancers", expected: {score: 3, evidence_ids: ["card_5e7c787e2825#c0"]}}
+  - {input: "Screenshot annotator with a dark theme", expected: {score: 2, evidence_ids: ["card_cf5d01f614d6#c0", "card_02770e668f89#c0"]}}
+  - {input: "Resume builder like the existing open-source one, same features", expected: {score: 1, evidence_ids: ["card_824ecf466c03#c0"]}}
+  - {input: "'Ex-calidraw': a renamed excalidraw", expected: {score: 0, evidence_ids: ["card_be38ee508890#c0"]}}

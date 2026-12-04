@@ -1,0 +1,22 @@
+dimension: feasibility
+version: 1
+scale: 0-5   # higher is better: 5 = fits the student's hours, skills and compute with margin
+question: "Can THIS student build a working version in the time, skills and compute they have?"
+inputs: [profile.hours_per_week, profile.weeks_available, profile.team_size, profile.skills, profile.compute]
+anchors:
+  5: "Estimated effort is under 60% of available hours; all core skills are already in the profile; runs on the student's compute."
+  4: "Effort 60-80% of available hours; at most one new skill to learn; compute fits."
+  3: "Effort 80-100% of available hours, or two new skills; tight but possible."
+  2: "Effort exceeds available hours by up to 50%, or needs compute the student lacks."
+  1: "Needs far more time than available, or several hard skills (e.g. hardware, ML research) not in the profile."
+  0: "Not buildable by students (licences, regulated hardware, large proprietary data)."
+features: [effort_hours_estimate, available_hours, missing_skills, compute_needed]
+output_schema: score, confidence, evidence_ids, reason
+notes: "Evidence ids point to cards showing what similar products needed (stack, scope). The profile itself is not evidence."
+examples:
+  - {input: "Flashcard web app; python+react student, 10h/wk x 12wk x 2 people = 240h; est. 100h", expected: {score: 5, evidence_ids: ["card_561d566ce0b2#c0"]}}
+  - {input: "Privacy analytics script; est. 170h of 240h; needs one new skill (ClickHouse)", expected: {score: 4, evidence_ids: ["card_1e81692bf31f#c0"]}}
+  - {input: "Workflow automation builder; est. 230h of 240h", expected: {score: 3, evidence_ids: ["card_84fb1c032d6a#c0"]}}
+  - {input: "Screen recorder with editing; est. 320h of 240h, needs native video APIs", expected: {score: 2, evidence_ids: ["card_a65b7a24e464#c0"]}}
+  - {input: "Mobile ROM backup tool; needs low-level Android skills not in profile", expected: {score: 1, evidence_ids: ["card_ba2a59173261#c0"]}}
+  - {input: "Carbon accounting platform certified for Scope 3 audits", expected: {score: 0, evidence_ids: ["card_1c6527c34db9#c0"]}}

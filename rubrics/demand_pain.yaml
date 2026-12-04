@@ -1,0 +1,20 @@
+dimension: demand_pain
+version: 1
+scale: 0-5   # higher is better for the student
+question: "How strong, frequent and independent is the evidence that people have this problem?"
+anchors:
+  5: "Five or more independent sources on 2+ platforms describe the same recurring problem, with several in the last 6 months."
+  4: "Four or more independent sources on 2+ platforms describe the problem; it is clearly recurring but not visibly growing."
+  3: "Two or three sources describe the problem, no clear growth."
+  2: "Problem is mentioned by one or two sources only indirectly, or mostly as a nice-to-have."
+  1: "A single weak or old mention."
+  0: "No evidence of the problem."
+features: [n_sources, n_platforms, complaint_count, recent_share]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - {input: "Cross-platform note sync; 6 complaints across stackexchange and hackernews, 3 in last 6 months", expected: {score: 5, evidence_ids: ["card_440394f50790#c0", "card_1212f6d3d194#c3"]}}
+  - {input: "Flashcards for students; 4 posts on hackernews, github and stackexchange, all older than a year", expected: {score: 4, evidence_ids: ["card_561d566ce0b2#c0", "card_d8297dbaad1f#c0"]}}
+  - {input: "Windows backup tool; 2 stackexchange requests", expected: {score: 3, evidence_ids: ["card_ae6795c7434c#c0", "card_10f2d55be449#c0"]}}
+  - {input: "Recipe generator; one devto post mentions it in passing", expected: {score: 2, evidence_ids: ["card_f52e70df1a26#c0"]}}
+  - {input: "Invoice tool for a niche trade; one old Show HN", expected: {score: 1, evidence_ids: ["card_0c5c5c0ad8be#c0"]}}
+  - {input: "Idea with no matching evidence in the KB", expected: {score: null, evidence_ids: []}, note: "abstain, do not output 0 without evidence"}
