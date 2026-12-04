@@ -28,7 +28,7 @@ jobs:
             pytest services/$service -q
           done
       - name: Tool layer and scout tests
-        run: PYTHONPATH=.:services pytest services/tools services/scouts services/kb services/validators -q
+        run: for s in tools scouts kb validators ideation orchestrator analyst; do [ -d services/$s/tests ] && d="$d services/$s"; done; [ -d tests ] && d="$d tests"; PYTHONPATH=.:services pytest $d -q
 
   retrieval-gate:
     runs-on: ubuntu-latest
