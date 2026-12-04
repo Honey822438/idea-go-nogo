@@ -28,7 +28,7 @@ jobs:
             pytest services/$service -q
           done
       - name: Tool layer and scout tests
-        run: PYTHONPATH=.:services pytest services/tools services/scouts services/kb -q
+        run: PYTHONPATH=.:services pytest services/tools services/scouts services/kb services/validators -q
 
   retrieval-gate:
     runs-on: ubuntu-latest
@@ -46,8 +46,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements-dev.txt -r services/kb/requirements.txt
-      - run: gh release download kb-snapshot-2026-12-04 -p cards.jsonl.gz -D /tmp/snap
-      - run: cd services/kb && PYTHONPATH=../../services:. python -m src.ingest /tmp/snap/cards.jsonl.gz
+      - run: gh release download kb-snapshot-2026-12-04 -p kb.sql.gz -D /tmp/snap
+      - name: Restore embedded KB (seconds, instead of re-embedding)
+        run: |
+          psql "$DATABASE_URL" -c "CREATE EXTENSION IF NOT EXISTS vector"
+          gunzip -c /tmp/snap/kb.sql.gz | psql -q "$DATABASE_URL" >/dev/null
       - run: PYTHONPATH=.:services:services/kb pytest eval/retrieval -q -s
 
   ui:
