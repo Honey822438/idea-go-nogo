@@ -1,0 +1,26 @@
+# Verdict Engine rules (docs/spec/02-verdict-engine.md). Mounted as a ConfigMap.
+engine_version: "m11@v1"
+weights_version: "w1"
+weights:
+  startup:        {demand_pain: 25, competition: 20, differentiation: 20, feasibility: 15, risk: 15, learning: 5}
+  portfolio:      {demand_pain: 15, competition: 15, differentiation: 15, feasibility: 25, risk: 10, learning: 20}
+  course_project: {demand_pain: 10, competition: 10, differentiation: 15, feasibility: 35, risk: 10, learning: 20}
+thresholds: {T_go: 70, T_no: 50, floor: 1.5}
+gates:
+  min_sources: 3
+  min_platforms: 2
+  duplicate_min_differentiation: 3
+confidence:
+  mean_weight: 0.7
+  source_weight: 0.3
+  full_sources: 5
+  cutoff: 0.5
+challenge:
+  score_penalty: 0.5
+  max_score_penalty: 1.0
+  confidence_penalty: 0.1
+sensitivity:
+  weight_change: 0.2
+  score_change: 1.0
+what_if:
+  step: 0.5
