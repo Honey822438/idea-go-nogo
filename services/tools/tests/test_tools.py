@@ -72,29 +72,60 @@ def test_clean_text_keeps_normal_text():
     assert t == "Export to CSV is slow & buggy" and n == 0
 
 
-@pytest.mark.asyncio
-async def test_llm_proxy_counts_cost_and_retries(monkeypatch):
+CHAIN = {"llm": {"max_tokens": 100, "timeout_s": 5, "providers": [
+    {"name": "groq", "base_url": "https://g", "key_env": "LLM_API_KEY", "default_model": "openai/gpt-oss-120b",
+     "usd_per_mtok_in": 1, "usd_per_mtok_out": 2, "retries": 1},
+    {"name": "gemini", "base_url": "https://m", "key_env": "GEMINI_API_KEY", "default_model": "gemini-2.0-flash",
+     "usd_per_mtok_in": 1, "usd_per_mtok_out": 2, "retries": 1}]}}
+OK = {"model": "m", "choices": [{"message": {"content": "{}"}}], "usage": {"prompt_tokens": 1000, "completion_tokens": 100}}
+
+
+def proxy(handler, calls):
     from services.tools.src.llm import LLMProxy
-    monkeypatch.setenv("LLM_API_KEY", "k")
-    monkeypatch.setattr("asyncio.sleep", _nosleep)
-    calls = []
 
     def h(req):
-        calls.append(1)
-        if len(calls) == 1:
-            return httpx.Response(429, json={})
-        return httpx.Response(200, json={"model": "m", "choices": [{"message": {"content": "{}"}}],
-                                         "usage": {"prompt_tokens": 1000, "completion_tokens": 100}})
-    cfg = {"llm": {"providers": {"groq": {"base_url": "https://x", "usd_per_mtok_in": 1, "usd_per_mtok_out": 2}},
-                   "max_tokens": 100, "timeout_s": 5}}
-    p = LLMProxy(cfg, httpx.AsyncClient(transport=httpx.MockTransport(h)))
-    out = await p.chat([{"role": "user", "content": "hi"}], 50, True)
-    assert len(calls) == 2 and out["cost_usd"] == 0.0012 and p.stats["llm_calls"] == 1
+        calls.append(req.url.host)
+        return handler(req)
+    return LLMProxy(CHAIN, httpx.AsyncClient(transport=httpx.MockTransport(h)))
 
 
 @pytest.mark.asyncio
-async def test_llm_without_key_is_refused(monkeypatch):
+async def test_llm_retry_then_success_counts_cost(monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr("asyncio.sleep", _nosleep)
+    calls: list = []
+    p = proxy(lambda r: httpx.Response(429, json={}) if len(calls) == 1 else httpx.Response(200, json=OK), calls)
+    out = await p.chat([{"role": "user", "content": "hi"}], 50, True)
+    assert calls == ["g", "g"] and out["cost_usd"] == 0.0012 and not out["fallback"]
+
+
+@pytest.mark.asyncio
+async def test_rate_limited_groq_falls_back_to_gemini(monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_API_KEY", "k2")
+    monkeypatch.setattr("asyncio.sleep", _nosleep)
+    calls: list = []
+    p = proxy(lambda r: httpx.Response(429, json={}) if r.url.host == "g" else httpx.Response(200, json=OK), calls)
+    out = await p.chat([{"role": "user", "content": "hi"}], 50, True)
+    assert calls == ["g", "g", "m"] and out["provider"] == "gemini" and p.stats["llm_fallbacks"] == 1
+
+
+@pytest.mark.asyncio
+async def test_no_fallback_on_bad_request(monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_API_KEY", "k2")
+    calls: list = []
+    p = proxy(lambda r: httpx.Response(401, json={}), calls)
+    with pytest.raises(Refused):
+        await p.chat([{"role": "user", "content": "hi"}], 50, True)
+    assert calls == ["g"]
+
+
+@pytest.mark.asyncio
+async def test_llm_without_any_key_is_refused(monkeypatch):
     from services.tools.src.llm import LLMProxy
     monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(Refused):
-        await LLMProxy({"llm": {"providers": {"groq": {}}, "max_tokens": 1, "timeout_s": 1}}).chat([], 1, True)
+        await LLMProxy(CHAIN).chat([], 1, True)
