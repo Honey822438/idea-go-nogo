@@ -48,6 +48,9 @@ services:
   validators:
     build: {<<: *build, dockerfile: services/validators/Dockerfile}
 
+  scorer:
+    build: {<<: *build, dockerfile: services/scorer/Dockerfile}
+
   ideation:
     build: {<<: *build, dockerfile: services/ideation/Dockerfile}
 

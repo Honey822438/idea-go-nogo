@@ -18,7 +18,7 @@ pipeline {
       steps { withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
         sh '''
           if ! BASE=${SMOKE_BASE:-http://ideas-control-plane} bash scripts/smoke_test.sh; then
-            for name in verdict critic agentops tools kb analyst validators ideation orchestrator scouts gateway ui; do
+            for name in verdict critic agentops tools kb analyst validators scorer ideation orchestrator scouts gateway ui; do
               kubectl -n idea-validator rollout undo deployment/$name || true
             done
             exit 1
@@ -29,8 +29,8 @@ pipeline {
     stage('Nightly evaluation') {
       when { triggeredBy 'TimerTrigger' }
       steps { withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
-        // fails until the evaluation job exists: a missing evaluation must not look green
-        sh 'kubectl apply -f k8s/eval-job.yaml && bash scripts/check_eval.sh'
+        // fails when nothing is evaluated: an empty evaluation must not look green
+        sh 'bash scripts/check_eval.sh $TAG'
       } }
     }
   }

@@ -11,3 +11,4 @@ Claude Code (claude-opus-5-5) generated the items below. The human fills in "Wha
 | 2026-12-04 | feat/ui | React UI (M1): login, profile, discover, validate, live run view, verdict card, history, component tests, nginx runtime config | |
 | 2026-12-04 | feat/platform | Dockerfiles, Compose, Kubernetes manifests, NetworkPolicy, scripts, Jenkinsfile, CI workflow, README | |
 | 2026-12-04 | feat/integration | Images and manifests for orchestrator, kb, analyst, validators, ideation; knowledge base loading; end-to-end cluster job in CI; budget and live-progress fixes | |
+| 2026-12-05 | feat/eval-platform | Fixed the CI workflow; image and manifest for the scorer; evaluation job and CronJob in k8s with a result check; resource requests and limits from measurements | |

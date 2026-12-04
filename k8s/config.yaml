@@ -12,6 +12,9 @@ data:
   IDEATION_URL: http://ideation:8000
   VERDICT_URL: http://verdict:8000
   CRITIC_URL: http://critic:8000
+  SCORER_URL: http://scorer:8000
+  # address of the fine-tuned model server; empty means the scorer uses the hosted model through M5
+  FT_MODEL_URL: ""
   RUBRICS_VERSION: r1
   CACHE_TTL_SECONDS: "3600"
   RATE_LIMIT_PER_MINUTE: "120"

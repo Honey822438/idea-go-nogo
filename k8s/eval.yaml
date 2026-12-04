@@ -1,0 +1,36 @@
+# Nightly evaluation and drift report; results stay on the eval-results volume.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: eval-results, namespace: idea-validator}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: eval-nightly, namespace: idea-validator}
+spec:
+  schedule: "0 4 * * *"   # after the Jenkins nightly run
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        metadata: {labels: {app: evaluation}}
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+          containers:
+            - name: eval
+              image: idea/evaluation:IMAGE_TAG
+              command: ["sh", "-c", "python jobs/evaluation/run_eval.py --only-labelled && python jobs/evaluation/drift.py"]
+              envFrom: [{configMapRef: {name: app-config}}, {secretRef: {name: kb-secrets}}]
+              env:
+                - {name: AGENTOPS_URL, value: "http://agentops:8000"}
+              securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+              resources:
+                requests: {cpu: 50m, memory: 128Mi}
+                limits: {cpu: 500m, memory: 256Mi}
+              volumeMounts: [{name: results, mountPath: /app/eval/results}, {name: results, mountPath: /app/eval/runs, subPath: runs}]
+          volumes: [{name: results, persistentVolumeClaim: {claimName: eval-results}}]

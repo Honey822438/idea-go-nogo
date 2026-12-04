@@ -34,10 +34,10 @@ spec:
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 5
-          # starting values; replace with figures measured by kubectl top
+          # see docs/resource-measurements.md
           resources:
-            requests: {cpu: 100m, memory: 768Mi}
-            limits: {cpu: 2, memory: 1536Mi}
+            requests: {cpu: 100m, memory: 1200Mi}
+            limits: {cpu: 2, memory: 1792Mi}
 ---
 apiVersion: v1
 kind: Service
