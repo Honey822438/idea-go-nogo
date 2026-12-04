@@ -99,10 +99,14 @@ async def main() -> None:
     random.Random(42).shuffle(ideas)
     test_ids = {iid for iid, _ in ideas[:10]}  # 10 ideas x 6 dims = 60 test examples
     OUT.mkdir(parents=True, exist_ok=True)
-    done = {json.loads(line)["idea_id"] for line in open(OUT / "all.jsonl")} if (OUT / "all.jsonl").exists() else set()
-    with open(OUT / "all.jsonl", "a") as f:
+    # Parallel workers: DATASET_SHARD="i/n" takes every n-th idea; each worker appends to its own file.
+    shard, nshards = (int(x) for x in os.getenv("DATASET_SHARD", "0/1").split("/"))
+    out_file = OUT / os.getenv("DATASET_OUT", "all.jsonl")
+    parts = sorted(OUT.glob("all*.jsonl"))
+    done = {json.loads(line)["idea_id"] for p in parts for line in open(p)}
+    with open(out_file, "a") as f:
         for n, (iid, idea) in enumerate(ideas):
-            if iid in done:
+            if iid in done or n % nshards != shard:
                 continue
             profile = PROFILES[n % 3]
             ctx = RecordingCtx(f"ft_{iid}")
@@ -117,7 +121,9 @@ async def main() -> None:
                     f.write(json.dumps(ex) + "\n")
                     f.flush()
             print(iid, "done", ctx.usage.as_dict(), flush=True)
-    rows = [json.loads(line) for line in open(OUT / "all.jsonl")]
+    if nshards > 1:  # the merge step (one worker, no shard) writes the splits
+        return
+    rows = [json.loads(line) for p in sorted(OUT.glob("all*.jsonl")) for line in open(p)]
     for split in ("train", "test"):
         with open(OUT / f"{split}.jsonl", "w") as f:
             for r in rows:
