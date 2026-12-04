@@ -1,0 +1,90 @@
+# M10 fine-tuned model server (llama.cpp, CPU, GGUF q4_k_m) + volume for the weights.
+# Not part of the default deploy: apply it after the model is imported (docs/serving-finetuned-model.md).
+# Until then FT_MODEL_URL is empty and the scorer uses the hosted model through M5 (logged fallback).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ft-model-weights, namespace: idea-validator}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 3Gi}}
+---
+# Loader Job: holds the volume open so scripts/import_model.sh can copy the GGUF into it with kubectl cp,
+# then verifies the sha256 and exits. No internet access is needed inside the cluster (rule 3: only M5 egresses).
+apiVersion: batch/v1
+kind: Job
+metadata: {name: model-import, namespace: idea-validator}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata: {labels: {app: model-import}}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      containers:
+        - name: loader
+          image: busybox:1.37.0
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "waiting for /models/scorer.gguf and /models/scorer.gguf.sha256 (kubectl cp)"
+              until [ -f /models/.upload-done ]; do sleep 2; done
+              cd /models && sha256sum -c scorer.gguf.sha256 && echo "model imported" && rm -f .upload-done
+          volumeMounts: [{name: weights, mountPath: /models}]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 200m, memory: 64Mi}
+      volumes: [{name: weights, persistentVolumeClaim: {claimName: ft-model-weights}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ft-model, namespace: idea-validator}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: ft-model}}
+  strategy: {type: Recreate}   # the volume is ReadWriteOnce
+  template:
+    metadata: {labels: {app: ft-model}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      initContainers:
+        - name: check-model   # refuse to start on a missing or corrupt file
+          image: busybox:1.37.0
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          command: ["sh", "-c", "cd /models && sha256sum -c scorer.gguf.sha256"]
+          volumeMounts: [{name: weights, mountPath: /models, readOnly: true}]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 200m, memory: 64Mi}
+      containers:
+        - name: llama
+          # llama.cpp server build 12977, pinned by digest
+          image: ghcr.io/ggml-org/llama.cpp@sha256:274fd90110965ee3c3bf519894745d139eb537c2ea045225c86a9fec8601a21c
+          args: ["-m", "/models/scorer.gguf", "--host", "0.0.0.0", "--port", "8080", "-c", "4096",
+                 "-t", "2", "--alias", "scorer-lora@v1"]
+          ports: [{containerPort: 8080}]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: weights, mountPath: /models, readOnly: true}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          # 1.5B q4_k_m is ~1 GB on disk, ~1.3 GB resident with a 4k context
+          resources:
+            requests: {cpu: 500m, memory: 1536Mi}
+            limits: {cpu: "2", memory: 2Gi}
+      volumes: [{name: weights, persistentVolumeClaim: {claimName: ft-model-weights}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ft-model, namespace: idea-validator}
+spec:
+  selector: {app: ft-model}
+  ports: [{port: 8080, targetPort: 8080}]
