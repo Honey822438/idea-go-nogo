@@ -16,3 +16,5 @@ jobs:
         env: { MYPYPATH: "services:services/verdict" }
       - run: |
           if [ -d services/verdict/tests ]; then PYTHONPATH=. pytest services/verdict -q; else echo "no tests yet"; fi
+      - name: Person A service tests
+        run: PYTHONPATH=. pytest services/tools -q
