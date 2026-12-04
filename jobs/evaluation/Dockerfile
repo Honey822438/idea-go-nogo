@@ -12,7 +12,6 @@ COPY --from=build /install /usr/local
 COPY services/common ./services/common
 COPY services/agentlib ./services/agentlib
 COPY services/validators ./services/validators
-COPY services/__init__.py ./services/__init__.py
 COPY jobs ./jobs
 COPY eval ./eval
 COPY rubrics ./rubrics
