@@ -3,6 +3,15 @@
 from common.schemas.card import IdeaCard
 from common.schemas.evidence import EVIDENCE_ID_PATTERN, EvidenceItem
 from common.schemas.profile import Goal, StudentProfile
+from common.schemas.run import (
+    ApprovalPrompt,
+    IdeaInput,
+    RunState,
+    RunStatus,
+    RunType,
+    StartRun,
+    VerdictCard,
+)
 from common.schemas.score import DIMENSIONS, Dimension, DimensionScore
 from common.schemas.trace import TraceRecord
 from common.schemas.verdict import (
@@ -21,6 +30,13 @@ from common.schemas.verdict import (
 )
 
 __all__ = [
+    "ApprovalPrompt",
+    "IdeaInput",
+    "RunState",
+    "RunStatus",
+    "RunType",
+    "StartRun",
+    "VerdictCard",
     "DIMENSIONS",
     "EVIDENCE_ID_PATTERN",
     "Dimension",
