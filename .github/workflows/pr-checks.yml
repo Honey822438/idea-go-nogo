@@ -22,7 +22,7 @@ jobs:
             pytest services/$service -q
           done
       - name: Tool layer and scout tests
-        run: PYTHONPATH=.:services pytest services/tools services/scouts -q
+        run: PYTHONPATH=.:services pytest services/tools services/scouts services/kb -q
       - name: Retrieval quality gate
         run: |
           if ls eval/retrieval/test_*.py >/dev/null 2>&1; then pytest eval/retrieval -q
