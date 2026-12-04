@@ -1,0 +1,44 @@
+# Hand-written retrieval queries. Expected card ids were picked by keyword lookups in SQL
+# (independent of the search system) and kept only when the card clearly matches the query.
+# Labelled by Person A on 2026-12-04 against snapshot kb-snapshot-2026-12-04.
+queries:
+  - q: "store and autofill my passwords on linux and android"
+    expected: [card_e55d8bfe55f4, card_c7992b7e6357]
+  - q: "students making and sharing study flashcards"
+    expected: [card_561d566ce0b2, card_d69f3e6c2279, card_d8297dbaad1f, card_f8027105d8ce]
+  - q: "simulate my personal finances and plan for financial independence"
+    expected: [card_3f26748004ff, card_a1b84a6aaf0e, card_87951a4242d6, card_566335081248]
+  - q: "check a website against accessibility guidelines"
+    expected: [card_e9d0ac3eb898, card_1d731aec9d1a]
+  - q: "estimate greenhouse gas footprint of a company"
+    expected: [card_b7c6483b8f0f, card_1c6527c34db9]
+  - q: "make PDF documents accessible"
+    expected: [card_67bdcc78a88e, card_65f02bf67c92]
+  - q: "generate invoices for freelancers"
+    expected: [card_0c5c5c0ad8be]
+  - q: "website analytics without cookies that respects privacy"
+    expected: [card_3647359d0900, card_1e81692bf31f, card_4bdf5d0f38c8]
+  - q: "AI coach to support mental wellbeing"
+    expected: [card_185ba4ecbeeb, card_f7dbfa110ca2]
+  - q: "practice exam questions and quizzes"
+    expected: [card_b7ecd4ce769c, card_8c601aece828]
+  - q: "annotate screenshots with arrows and text"
+    expected: [card_cf5d01f614d6, card_7af3beb93ce0, card_02770e668f89]
+  - q: "draw an ER diagram from an existing database"
+    expected: [card_4d12a99a03e1, card_44cf296710f6]
+  - q: "hand-drawn style whiteboard for sketching diagrams"
+    expected: [card_be38ee508890]
+  - q: "track how I spend time on tasks during the day"
+    expected: [card_5e7c787e2825, card_b8ba72ac630b]
+  - q: "open source alternative to zapier for automating workflows"
+    expected: [card_efca00f865b9, card_84fb1c032d6a, card_e9407c2c7101, card_f791d596ac04]
+  - q: "automatically back up my files on windows"
+    expected: [card_ae6795c7434c, card_10f2d55be449]
+  - q: "build a resume and parse CVs"
+    expected: [card_824ecf466c03, card_5be1b6190626, card_996999f1b15e]
+  - q: "privacy friendly tools to merge and edit PDFs"
+    expected: [card_9d8adeb41c81]
+  - q: "note taking app that syncs across operating systems"
+    expected: [card_440394f50790, card_1212f6d3d194]
+  - q: "find a study partner or study smarter as a student"
+    expected: [card_a68604fdba7b, card_917b35ef9b49, card_c86dc29ad395]
