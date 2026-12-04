@@ -17,7 +17,7 @@ jobs:
       - run: |
           if [ -d services/verdict/tests ]; then PYTHONPATH=. pytest services/verdict -q; else echo "no tests yet"; fi
       - name: Person A service tests
-        run: PYTHONPATH=.:services pytest services/tools services/scouts services/kb -q
+        run: PYTHONPATH=.:services pytest services/tools services/scouts services/kb tests -q
 
   retrieval-gate:
     runs-on: ubuntu-latest
