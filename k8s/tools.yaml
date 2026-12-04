@@ -28,9 +28,9 @@ spec:
             initialDelaySeconds: 10
             periodSeconds: 10
             timeoutSeconds: 3
-          # starting values; replace with figures measured by kubectl top
+          # see docs/resource-measurements.md
           resources:
-            requests: {cpu: 25m, memory: 96Mi}
+            requests: {cpu: 25m, memory: 64Mi}
             limits: {cpu: 500m, memory: 256Mi}
           volumeMounts: [{name: rules, mountPath: /app/config, readOnly: true}]
       volumes: [{name: rules, configMap: {name: tools-rules}}]

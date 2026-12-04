@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TAG=${1:-$(git rev-parse --short=7 HEAD)}
-for dockerfile in services/*/Dockerfile; do
+for dockerfile in services/*/Dockerfile jobs/evaluation/Dockerfile; do
   name=$(basename "$(dirname "$dockerfile")")
   docker build -f "$dockerfile" -t "idea/$name:$TAG" .
 done

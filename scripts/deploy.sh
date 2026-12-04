@@ -46,9 +46,10 @@ for file in config postgres redis networkpolicy ingress; do
 done
 kubectl -n $NS rollout status statefulset/postgres --timeout=300s
 bash scripts/load_kb.sh
-for name in verdict critic agentops tools kb analyst validators ideation orchestrator scouts gateway ui; do
+sed "s/IMAGE_TAG/$TAG/g" k8s/eval.yaml | kubectl apply -f -
+for name in verdict critic agentops tools kb analyst validators scorer ideation orchestrator scouts gateway ui; do
   sed "s/IMAGE_TAG/$TAG/g" "k8s/$name.yaml" | kubectl apply -f -
 done
-for name in verdict critic agentops tools kb analyst validators ideation orchestrator scouts gateway ui; do
+for name in verdict critic agentops tools kb analyst validators scorer ideation orchestrator scouts gateway ui; do
   kubectl -n $NS rollout status "deployment/$name" --timeout=420s
 done

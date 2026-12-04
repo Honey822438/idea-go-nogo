@@ -1,0 +1,26 @@
+# One-off evaluation run; scripts/check_eval.sh applies it and checks the result.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: eval-harness, namespace: idea-validator}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 7200
+  template:
+    metadata: {labels: {app: evaluation}}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      containers:
+        - name: eval
+          image: idea/evaluation:IMAGE_TAG
+          args: ["python", "jobs/evaluation/run_eval.py", "--only-labelled"]
+          envFrom: [{configMapRef: {name: app-config}}]
+          env:
+            - {name: AGENTOPS_URL, value: "http://agentops:8000"}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts: [{name: results, mountPath: /app/eval/results}, {name: results, mountPath: /app/eval/runs, subPath: runs}]
+      volumes: [{name: results, persistentVolumeClaim: {claimName: eval-results}}]
