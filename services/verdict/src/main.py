@@ -31,7 +31,12 @@ def health() -> dict[str, str]:
 
 @app.get("/ready")
 def ready(request: Request) -> dict[str, str]:
-    return {"status": "ready", "engine": _config(request).engine_version}
+    config = _config(request)
+    return {
+        "status": "ready",
+        "engine": config.engine_version,
+        "weights": config.weights_version,
+    }
 
 
 @app.post("/verdict", response_model=Verdict)
