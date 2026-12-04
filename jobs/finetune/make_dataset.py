@@ -23,6 +23,20 @@ from services.validators.src import scorers  # noqa: E402
 from services.validators.src.rubrics import rubric_text, rubric_version  # noqa: E402
 
 OUT = Path("jobs/finetune/data")
+
+
+class RecordingCtx(Ctx):
+    """Remembers which model actually answered each agent (provider can change on fallback)."""
+
+    def __init__(self, run_id: str):
+        super().__init__(run_id)
+        self.trace_on = False
+        self.model_by_agent: dict[str, str] = {}
+
+    async def llm(self, agent: str, system: str, user: str, max_tokens: int = 1500) -> dict:
+        out = await super().llm(agent, system, user, max_tokens)
+        self.model_by_agent[agent] = out["model"]
+        return out
 PROFILES = [
     StudentProfile(user_id="ft_a", skills=["python", "react"], hours_per_week=10, weeks_available=12, team_size=2,
                    goal="portfolio", interests=["education", "ai"]),
@@ -91,14 +105,14 @@ async def main() -> None:
             if iid in done:
                 continue
             profile = PROFILES[n % 3]
-            ctx = Ctx(f"ft_{iid}")
-            ctx.trace_on = False
+            ctx = RecordingCtx(f"ft_{iid}")
             for name, fn in scorers.SCORERS.items():
                 res = await fn(ctx, idea, profile)
                 for s in res["scores"]:
                     ex = example(s.dimension, idea, profile if name == "feasibility" else None, res["evidence"], s)
                     ex.update({"idea_id": iid, "dimension": s.dimension, "split": "test" if iid in test_ids else
-                               "train", "label_source": "hosted-draft", "needs_hand_check": iid in test_ids,
+                               "train", "label_source": "hosted-draft",
+                               "drafted_by": ctx.model_by_agent.get(f"{name}_scorer", "none (no model call)"), "needs_hand_check": iid in test_ids,
                                "checked": False})
                     f.write(json.dumps(ex) + "\n")
                     f.flush()

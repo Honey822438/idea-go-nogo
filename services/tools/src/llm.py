@@ -37,7 +37,7 @@ class LLMProxy:
                                 "max_tokens": min(max_tokens, self.cfg["max_tokens"])}
         if json_mode:
             body["response_format"] = {"type": "json_object"}
-        if p["model"].startswith("openai/gpt-oss"):
+        if p["model"].startswith(("openai/gpt-oss", "gemini-")):
             body["reasoning_effort"] = "low"  # leave room for the answer inside max_tokens
         delay = 2.0
         retries = int(p.get("retries", 2))
@@ -87,7 +87,7 @@ class LLMProxy:
             self.stats["tokens_in"] += tin
             self.stats["tokens_out"] += tout
             self.stats["cost_usd"] = round(self.stats["cost_usd"] + cost, 6)
-            return {"content": data["choices"][0]["message"]["content"] or "",
+            return {"content": data["choices"][0]["message"].get("content") or "",
                     "model": f"{p['name']}:{data.get('model', p['model'])}", "provider": p["name"],
                     "fallback": n > 0, "tokens_in": tin, "tokens_out": tout, "cost_usd": round(cost, 6),
                     "latency_ms": round((time.monotonic() - t0) * 1000)}
