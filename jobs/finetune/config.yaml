@@ -1,0 +1,8 @@
+# M10t training config (recorded in repo; the notebook reads these values).
+base_model: unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit   # 1.5B, 4-bit QLoRA on free Colab T4
+max_seq_length: 3072
+lora: {r: 16, alpha: 32, dropout: 0.05, target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]}
+train: {epochs: 3, lr: 2.0e-4, batch_size: 2, grad_accum: 4, warmup_ratio: 0.05, weight_decay: 0.01, seed: 42}
+validation: {share_of_train_ideas: 0.1}   # split by idea, watch eval loss each epoch
+data: {train: data/train.jsonl, test: data/test.jsonl}
+export: {merged_16bit: true, gguf: q4_k_m}  # weights go to a release asset / HF repo, never git
