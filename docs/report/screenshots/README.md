@@ -28,5 +28,4 @@ Numbers follow `docs/report/screenshot-checklist.md`. A "b" suffix is a second v
 | `25-retrieval-eval.png` | Retrieval gate passing: recall@5 0.754, MRR 0.785 (hybrid + rerank), not below the stored baseline |
 | `26-kb-coverage.png` | KB coverage (`/coverage`): 2,611 cards from 4 sources (devto 698, hackernews 713, github 700, stackexchange 500), recency counts, top niches |
 | `30-confusion.png` | `tune.py` on 25 labelled ideas, run after the floor was already tuned to 2.5 (so before = after here); the floor 1.5 → 2.5 before/after matrices are in docs/report/verdict-tuning.md |
-| `31-finetune-comparison.png` | `handcheck.py apply` + `compare.py` on the 30 hand-checked test rows: base / fine-tuned / hosted MAE, within ±1, valid JSON, abstain agreement, real evidence ids, latency, cost |
 | `33-history-compare.png` | History page: two validated ideas compared dimension by dimension |
