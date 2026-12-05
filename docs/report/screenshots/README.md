@@ -4,6 +4,7 @@ Numbers follow `docs/report/screenshot-checklist.md`. A "b" suffix is a second v
 
 | File | Caption |
 |---|---|
+| `01-protected-main.png` | Branch protection on `main`: the repository ruleset "Protection" (4 branch rules, targeting 1 branch) |
 | `03-merge-conflict.png` | Merge-conflict demo PR #30 (`demo/conflict-b`): both demo branches edited the same line of `docs/finetune-handcheck.md`; resolved on GitHub and merged by Malaikaa0 with 19 checks passing |
 | `03a-open-prs-incl-conflict-demo.png` | Open pull requests, including the merge-conflict demo PRs #29 and #30 (before the conflict was resolved) |
 | `03b-merge-conflict-resolution.png` | The resolution commit on #30 (`Merge branch 'main' into demo/conflict-b`): the two conflicting "Budget about …" lines combined into one |
