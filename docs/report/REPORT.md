@@ -175,7 +175,7 @@ After (`T_go=70, T_no=50, floor=2.5`): agreement 0.20, **false GO 0**, false NO-
 2. **Scorers abstain rather than guess.** In the second group most abstentions are the citation check rejecting a score that cited no evidence ids, or the model abstaining because the retrieved cards were off-topic. This is the intended behaviour (rule 2: no evidence means abstain), but the knowledge base is too narrow for these ideas.
 3. **Tuned and evaluated on the same 25 ideas** (no held-out set), so the "after" numbers are optimistic. With n = 25 the result is a sanity check, not a measurement.
 
-Screenshots: verdict cards (16, 17), INSUFFICIENT_EVIDENCE (20, 20b), challenge (18, 18b). What-if version 2 was not captured.
+Screenshots: verdict cards (16, 17), INSUFFICIENT_EVIDENCE (20, 20b), challenge (18, 18b), what-if version 2 (19).
 
 # Knowledge base
 
@@ -299,7 +299,7 @@ All three models answered the same 60 rows.
 
 \* Includes waiting on the provider's rate limiter.
 
-The two halves differ. On Person A's 30 rows alone the fine-tuned model was no more accurate than the base model (MAE 1.83 against 1.78; hosted 1.09). Its advantage on all 60 rows therefore comes from the AI-assisted half and should be read with caution.
+The two halves differ. On Person A's 30 rows alone the fine-tuned model was no more accurate than the base model (MAE 1.83 against 1.78; hosted 1.09; screenshot 31). Its advantage on all 60 rows therefore comes from the AI-assisted half and should be read with caution.
 
 **What fine-tuning fixed.**
 - **Format:** the base model produced the required JSON on a third of rows (invented keys, markdown fences, wrongly formatted ids). The fine-tuned model returns valid JSON on every row.
@@ -550,6 +550,8 @@ hosted model calls were in flight.
 
 <div class="shot"><img src="screenshots/18b-challenge-defended.png"><p><b>18b-challenge-defended</b>: Challenge on another idea: two claims removed after challenge, one defended ("36% of the claim's terms appear in the cited evidence")</p></div>
 
+<div class="shot"><img src="screenshots/19-whatif-v2.png"><p><b>19-whatif-v2</b>: What-if applied: "AI-Assisted Code Review Companion" version 2, computed by the engine after Apply (competition 1.5 → 2): GO 77.0, BORDERLINE, with the next stable-GO change (competition 2 → 2.5, score 78.5) offered</p></div>
+
 <div class="shot"><img src="screenshots/20-insufficient-evidence.png"><p><b>20-insufficient-evidence</b>: INSUFFICIENT_EVIDENCE on an idea outside the knowledge base (lab equipment booking): scorers abstain because no retrieved card supports a score</p></div>
 
 <div class="shot"><img src="screenshots/20b-insufficient-evidence-gate.png"><p><b>20b-insufficient-evidence-gate</b>: INSUFFICIENT_EVIDENCE from the evidence gate: "platforms: found 1, need 2"; the other gates show not_checked. Top: the what-if suggestion "Raise competition from 1.5 to 2.5: score 78.5, stable" with Apply</p></div>
@@ -573,5 +575,7 @@ hosted model calls were in flight.
 <div class="shot"><img src="screenshots/26-kb-coverage.png"><p><b>26-kb-coverage</b>: KB coverage (`/coverage`): 2,611 cards from 4 sources (devto 698, hackernews 713, github 700, stackexchange 500), recency counts, top niches</p></div>
 
 <div class="shot"><img src="screenshots/30-confusion.png"><p><b>30-confusion</b>: `tune.py` on 25 labelled ideas, run after the floor was already tuned to 2.5 (so before = after here); the floor 1.5 → 2.5 before/after matrices are in docs/report/verdict-tuning.md</p></div>
+
+<div class="shot"><img src="screenshots/31-finetune-comparison.png"><p><b>31-finetune-comparison</b>: `compare.py` on Person A's 30 hand-checked test rows (before Person B's half was added): base / fine-tuned / hosted MAE, within ±1, valid JSON, abstain agreement, real evidence ids, latency, cost</p></div>
 
 <div class="shot"><img src="screenshots/33-history-compare.png"><p><b>33-history-compare</b>: History page: two validated ideas compared dimension by dimension</p></div>

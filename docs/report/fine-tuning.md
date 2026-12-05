@@ -58,7 +58,7 @@ All three models answered the same 60 rows.
 
 \* Includes waiting on the provider's rate limiter.
 
-The two halves differ. On Person A's 30 rows alone the fine-tuned model was no more accurate than the base model (MAE 1.83 against 1.78; hosted 1.09). Its advantage on all 60 rows therefore comes from the AI-assisted half and should be read with caution.
+The two halves differ. On Person A's 30 rows alone the fine-tuned model was no more accurate than the base model (MAE 1.83 against 1.78; hosted 1.09; screenshot 31). Its advantage on all 60 rows therefore comes from the AI-assisted half and should be read with caution.
 
 **What fine-tuning fixed.**
 - **Format:** the base model produced the required JSON on a third of rows (invented keys, markdown fences, wrongly formatted ids). The fine-tuned model returns valid JSON on every row.
