@@ -447,7 +447,10 @@ used about 1.1 GiB against an earlier request of 768 MiB.
 | Live progress stopped after an approval | the UI reconnects to the event stream |
 | A merge left two commands in one workflow step, so no checks ran on main | merged into one command |
 
-Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions runs (04–05c). Protected main, Jenkins runs, pods, rollout, rollback and the network policy test were not captured.
+Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions
+runs (04–05c), and from the CI cluster run the pods (09), resource usage with the start of a rollout (10)
+and the network policy test (12). In that run the bad image failed to roll out and `rollout undo` restored
+the deployment, but those lines are not in a screenshot. Protected main and Jenkins runs were not captured.
 
 ### Measured requests and limits
 
@@ -528,6 +531,12 @@ hosted model calls were in flight.
 <div class="shot"><img src="screenshots/05b-actions-failing-history.png"><p><b>05b-actions-failing-history</b>: Earlier failing runs (#22/#23: evaluation image copied a missing `services/__init__.py`), then green after the fix</p></div>
 
 <div class="shot"><img src="screenshots/05c-actions-failing-platform.png"><p><b>05c-actions-failing-platform</b>: A failing run: every image build failed the vulnerability scan on pull request #9</p></div>
+
+<div class="shot"><img src="screenshots/09-pods-running.png"><p><b>09-pods-running</b>: CI cluster run (kind on a GitHub runner): pods Running and Ready</p></div>
+
+<div class="shot"><img src="screenshots/10-usage-rollout-start.png"><p><b>10-usage-rollout-start</b>: Same CI run: `kubectl top pods`, then a new image set on the verdict deployment to start a rollout</p></div>
+
+<div class="shot"><img src="screenshots/12-netpol-test.png"><p><b>12-netpol-test</b>: Same CI run: NetworkPolicy test, the verdict pod is blocked and a pod labelled as the tool layer reaches the internet</p></div>
 
 <div class="shot"><img src="screenshots/15-profile.png"><p><b>15-profile</b>: Profile form: skills, interests, hours per week, weeks, team size, compute, goal; saved as profile version 2</p></div>
 

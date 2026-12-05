@@ -10,3 +10,6 @@
 | `04b-actions-green-platform.png` | A green GitHub Actions run on pull request #9 |
 | `04c-actions-retrieval-gate.png` | A green run including the retrieval quality gate |
 | `05c-actions-failing-platform.png` | A failing run: every image build failed the vulnerability scan on pull request #9 |
+| `09-pods-running.png` | CI cluster run (kind on a GitHub runner): pods Running and Ready |
+| `10-usage-rollout-start.png` | Same CI run: `kubectl top pods`, then a new image set on the verdict deployment to start a rollout |
+| `12-netpol-test.png` | Same CI run: NetworkPolicy test, the verdict pod is blocked and a pod labelled as the tool layer reaches the internet |
