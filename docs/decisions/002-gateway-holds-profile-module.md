@@ -1,8 +1,8 @@
 # DDR-002: Profile, session and cache (M2) live inside the gateway service
 
 - **Date:** 2026-12-04
-- **Status:** proposed
-- **Deciders:** <names>
+- **Status:** accepted
+- **Deciders:** Malaika, Rehan Ahmad
 
 ## Context
 The repository layout has no folder for M2, and the Kubernetes object list gives M2 only

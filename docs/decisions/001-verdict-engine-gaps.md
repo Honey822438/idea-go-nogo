@@ -1,8 +1,8 @@
 # DDR-001: Verdict Engine behaviour where the spec is silent
 
 - **Date:** 2026-12-04
-- **Status:** proposed
-- **Deciders:** <names>
+- **Status:** accepted
+- **Deciders:** Malaika, Rehan Ahmad
 
 ## Context
 `docs/spec/02-verdict-engine.md` does not cover some cases the engine must handle.
