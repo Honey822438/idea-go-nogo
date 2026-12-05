@@ -395,7 +395,7 @@ All four gates pass (8 sources, 3 platforms, 180 estimated hours against 240 ava
 | LLM calls through M5 in the session (`/metrics`) | 105 calls, 0 errors, 0 fallbacks, $0.030 in total |
 | Abstention rate per dimension (25 cached labelled runs) | demand 44%, competition 28%, differentiation 48%, feasibility 32%, risk 32%, learning 32%; 36% overall |
 
-Screenshots: live progress (21, 21b), trace (22, 22b), dashboard (23), drift report (24, 24b). The budget approval prompt, the replay and the eval Job logs were not captured.
+Screenshots: live progress (21, 21b), trace (22, 22b), dashboard (23), drift report (24, 24b), and the evaluation Job on one idea in the CI cluster (29). The budget approval prompt and the replay were not captured.
 
 ### Problems met and fixes
 - **Rate limits.** The free tier caps each model at 8k tokens/min and 200k tokens/day, so parallel scorers hit 429s. Fixes:
@@ -455,8 +455,8 @@ used about 1.1 GiB against an earlier request of 768 MiB.
 
 Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions
 runs (04–05c), and from the CI cluster run the pods (09), resource usage with the start of a rollout (10)
-and the network policy test (12). In that run the bad image failed to roll out and `rollout undo` restored
-the deployment, but those lines are not in a screenshot. Protected main is in screenshot 01; Jenkins runs were not captured.
+and the network policy test (12), and from a later one a failed rollout and `rollout undo` restoring the
+deployment (11). Protected main is in screenshot 01; Jenkins runs were not captured.
 
 ### Measured requests and limits
 
@@ -579,6 +579,8 @@ after the required checks passed.
 
 <div class="shot"><img src="screenshots/10-usage-rollout-start.png"><p><b>10-usage-rollout-start</b>: Same CI run: `kubectl top pods`, then a new image set on the verdict deployment to start a rollout</p></div>
 
+<div class="shot"><img src="screenshots/11-rollback.png"><p><b>11-rollback</b>: A later CI cluster run: the bad image on the verdict deployment ends in `ErrImagePull` while both old pods keep Running, then `rollout undo` restores it</p></div>
+
 <div class="shot"><img src="screenshots/12-netpol-test.png"><p><b>12-netpol-test</b>: Same CI run: NetworkPolicy test, the verdict pod is blocked and a pod labelled as the tool layer reaches the internet</p></div>
 
 <div class="shot"><img src="screenshots/15-profile.png"><p><b>15-profile</b>: Profile form: skills, interests, hours per week, weeks, team size, compute, goal; saved as profile version 2</p></div>
@@ -616,6 +618,8 @@ after the required checks passed.
 <div class="shot"><img src="screenshots/25-retrieval-eval.png"><p><b>25-retrieval-eval</b>: Retrieval gate passing: recall@5 0.754, MRR 0.785 (hybrid + rerank), not below the stored baseline</p></div>
 
 <div class="shot"><img src="screenshots/26-kb-coverage.png"><p><b>26-kb-coverage</b>: KB coverage (`/coverage`): 2,611 cards from 4 sources (devto 698, hackernews 713, github 700, stackexchange 500), recency counts, top niches</p></div>
+
+<div class="shot"><img src="screenshots/29-eval-job.png"><p><b>29-eval-job</b>: The same later run: the evaluation Job on one labelled idea (limit 1), without a model key, so the system returns INSUFFICIENT_EVIDENCE</p></div>
 
 <div class="shot"><img src="screenshots/30-confusion.png"><p><b>30-confusion</b>: `tune.py` on 25 labelled ideas, run after the floor was already tuned to 2.5 (so before = after here); the floor 1.5 → 2.5 before/after matrices are in docs/report/verdict-tuning.md</p></div>
 
