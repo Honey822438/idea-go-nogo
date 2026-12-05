@@ -65,7 +65,7 @@ All four gates pass (8 sources, 3 platforms, 180 estimated hours against 240 ava
 | LLM calls through M5 in the session (`/metrics`) | 105 calls, 0 errors, 0 fallbacks, $0.030 in total |
 | Abstention rate per dimension (25 cached labelled runs) | demand 44%, competition 28%, differentiation 48%, feasibility 32%, risk 32%, learning 32%; 36% overall |
 
-Screenshots: live progress (21, 21b), trace (22, 22b), dashboard (23), drift report (24, 24b). The budget approval prompt, the replay and the eval Job logs were not captured.
+Screenshots: live progress (21, 21b), trace (22, 22b), dashboard (23), drift report (24, 24b), and the evaluation Job on one idea in the CI cluster (29). The budget approval prompt and the replay were not captured.
 
 ## Problems met and fixes
 - **Rate limits.** The free tier caps each model at 8k tokens/min and 200k tokens/day, so parallel scorers hit 429s. Fixes:
