@@ -29,3 +29,4 @@ Claude Code (claude-opus-5-5) generated the items below. The human fills in "Wha
 | 2026-12-05 | docs/report-b | Labelling page; second-labeller file with the verdicts given by Malaikaa0, decided with AI-assisted research on existing products | |
 | 2026-12-05 | docs/report-b | Drafts of the report sections: overview, verdict design, platform, known limits | |
 | 2026-12-05 | docs/report-b | Platform screenshots with captions; 2 of the 30 person B hand-check rows (drafts kept, reviewed with AI help) | |
+| 2026-12-05 | docs/handcheck-b | Person B hand-check: scores and reasons for 28 rows suggested by Claude, reviewed and accepted by Malaikaa0; gold labels rebuilt, comparison table and report PDF updated | |
