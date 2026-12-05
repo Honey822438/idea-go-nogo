@@ -1,0 +1,34 @@
+# Verdicts from the second team member (Malaikaa0), decided with AI-assisted research on existing
+# products and without seeing the labels in ideas.yaml. Differences are not yet resolved, so the
+# tuning uses ideas.yaml only.
+verdicts:
+  lab_01: PIVOT
+  lab_02: NO-GO
+  lab_03: NO-GO
+  lab_04: GO
+  lab_05: NO-GO
+  lab_06: PIVOT
+  lab_07: PIVOT
+  lab_08: PIVOT
+  lab_09: NO-GO
+  lab_10: NO-GO
+  lab_11: NO-GO
+  lab_12: NO-GO
+  lab_13: NO-GO
+  lab_14: NO-GO
+  lab_15: NO-GO
+  lab_16: NO-GO
+  lab_17: NO-GO
+  lab_18: GO
+  lab_19: GO
+  lab_20: GO
+  lab_21: NO-GO
+  lab_22: NO-GO
+  lab_23: NO-GO
+  lab_24: NO-GO
+  lab_25: GO
+  lab_26: NO-GO
+  lab_27: NO-GO
+  lab_28: INSUFFICIENT_EVIDENCE
+  lab_29: GO
+  lab_30: GO

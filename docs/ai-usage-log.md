@@ -26,3 +26,5 @@ Claude Code (claude-opus-5-5) generated the items below. The human fills in "Wha
 | 2026-12-05 | feat/finetune-eval (#31) | Output-shape fix for zero-shot scoring, hosted prediction script, comparison table additions | |
 | 2026-12-05 | feat/labelled-tuning-tools (#32) | Resumable labelled-set runner, one-command threshold tuning | |
 | 2026-12-05 | docs/report-a | DDR-005, DDR-006, README section for Person A services, AgenticOps worked example, screenshot checklist | |
+| 2026-12-05 | docs/report-b | Labelling page; second-labeller file with the verdicts given by Malaikaa0, decided with AI-assisted research on existing products | |
+| 2026-12-05 | docs/report-b | Drafts of the report sections: overview, verdict design, platform, known limits | |
