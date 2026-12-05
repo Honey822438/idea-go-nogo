@@ -9,7 +9,7 @@ Counts are from the GitHub pull-request history of `Honey822438/idea-go-nogo` an
 | Main work | Tool layer and scouts, ingestion (2,611 cards) and retrieval, niche analysis, ideation, scorers, orchestrator, fine-tuning, evaluation harness and tuning, combined report | Shared schemas, verdict engine, gateway with profile and cache, web UI, critic, traces, budgets and dashboard, Dockerfiles, CI, Jenkinsfile, Kubernetes and network policy, platform report sections |
 | Labelling and hand-checks | Labels on the 30 ideas used for tuning; 30 fine-tuning test rows | Second set of labels on the 30 ideas (AI-assisted research); 30 fine-tuning test rows (AI-assisted) |
 | Pull requests authored / partner's merged | 36 authored / 10 of partner's merged + 1 formal review | 11 authored / 11 of partner's merged |
-| Approximate hours | ~45 h | ~35 h |
+| Approximate hours | 48 h | 36 h |
 | Signature | &nbsp;<br>&nbsp;<br>______________________ | &nbsp;<br>&nbsp;<br>______________________ |
 
 ## Pull requests
