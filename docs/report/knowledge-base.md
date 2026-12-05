@@ -57,4 +57,4 @@ The CI job `retrieval-gate` restores the snapshot and fails a PR that drops belo
 - Dates are missing on some GitHub cards, so the recency feature is computed only over dated cards.
 - The embedding model is small and English-only.
 
-[Screenshot placeholder: `/coverage` output and a `/search` response with evidence ids]
+Screenshots: KB coverage (26) and the retrieval gate (25). A `/search` response was not captured on its own; evidence ids appear on every verdict card (16, 17).

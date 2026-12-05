@@ -58,14 +58,14 @@ All four gates pass (8 sources, 3 platforms, 180 estimated hours against 240 ava
 ## Results
 | Metric | Value |
 |---|---|
-| Labelled-set accuracy (before / after threshold tuning) | `TODO` / `TODO` |
-| False GOs (before / after) | `TODO` / `TODO` |
+| Labelled-set agreement, 25 ideas (before / after threshold tuning) | 0.20 / 0.20 |
+| False GOs (before / after) | 2 (lab_05, lab_24) / 0 |
 | Tokens and cost per Validate run (live-013305) | 5,342 in + 1,352 out = 6,694 tokens, $0.0016, 11.4 s wall time |
 | Mean cost per run (M13 `/metrics`, 5 runs) | $0.0014 |
 | LLM calls through M5 in the session (`/metrics`) | 105 calls, 0 errors, 0 fallbacks, $0.030 in total |
-| Abstention rate per dimension | `TODO` |
+| Abstention rate per dimension (25 cached labelled runs) | demand 44%, competition 28%, differentiation 48%, feasibility 32%, risk 32%, learning 32%; 36% overall |
 
-[Screenshot placeholders: live run SSE view, trace list for one run, budget approval prompt, eval Job logs, drift report]
+Screenshots: live progress (21, 21b), trace (22, 22b), dashboard (23), drift report (24, 24b). The budget approval prompt, the replay and the eval Job logs were not captured.
 
 ## Problems met and fixes
 - **Rate limits.** The free tier caps each model at 8k tokens/min and 200k tokens/day, so parallel scorers hit 429s. Fixes:

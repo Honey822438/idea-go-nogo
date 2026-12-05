@@ -45,5 +45,4 @@ used about 1.1 GiB against an earlier request of 768 MiB.
 | Live progress stopped after an approval | the UI reconnects to the event stream |
 | A merge left two commands in one workflow step, so no checks ran on main | merged into one command |
 
-[Screenshots: protected main, pull request checks, merge conflict, green and failing Actions runs,
-green and failing Jenkins runs, pods, rollout, rollback, network policy test]
+Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions runs (04–05c). Protected main, Jenkins runs, pods, rollout, rollback and the network policy test were not captured.
