@@ -13,3 +13,4 @@
 | `09-pods-running.png` | CI cluster run (kind on a GitHub runner): pods Running and Ready |
 | `10-usage-rollout-start.png` | Same CI run: `kubectl top pods`, then a new image set on the verdict deployment to start a rollout |
 | `12-netpol-test.png` | Same CI run: NetworkPolicy test, the verdict pod is blocked and a pod labelled as the tool layer reaches the internet |
+| `31b-finetune-comparison-60.png` | `compare.py` on all 60 checked test rows (30 per student, Person B's half AI-assisted): base / fine-tuned / hosted |

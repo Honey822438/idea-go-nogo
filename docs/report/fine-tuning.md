@@ -48,7 +48,7 @@ The merged weights are exported to GGUF q4_k_m and served by llama.cpp behind M1
 - the predictions are downloaded in their own cell, before the GGUF export, so they survive if the export runs out of memory.
 
 ## Evaluation (`eval/finetune/compare.py`, 60 checked test rows)
-All three models answered the same 60 rows.
+All three models answered the same 60 rows (screenshot 31b).
 
 | Model | n | Valid JSON | Score MAE ↓ | Within ±1 | Abstain agreement | Real evidence ids | Latency p50 | Cost / score |
 |---|---|---|---|---|---|---|---|---|

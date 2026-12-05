@@ -289,7 +289,7 @@ The merged weights are exported to GGUF q4_k_m and served by llama.cpp behind M1
 - the predictions are downloaded in their own cell, before the GGUF export, so they survive if the export runs out of memory.
 
 ### Evaluation (`eval/finetune/compare.py`, 60 checked test rows)
-All three models answered the same 60 rows.
+All three models answered the same 60 rows (screenshot 31b).
 
 | Model | n | Valid JSON | Score MAE ↓ | Within ±1 | Abstain agreement | Real evidence ids | Latency p50 | Cost / score |
 |---|---|---|---|---|---|---|---|---|
@@ -577,5 +577,7 @@ hosted model calls were in flight.
 <div class="shot"><img src="screenshots/30-confusion.png"><p><b>30-confusion</b>: `tune.py` on 25 labelled ideas, run after the floor was already tuned to 2.5 (so before = after here); the floor 1.5 → 2.5 before/after matrices are in docs/report/verdict-tuning.md</p></div>
 
 <div class="shot"><img src="screenshots/31-finetune-comparison.png"><p><b>31-finetune-comparison</b>: `compare.py` on Person A's 30 hand-checked test rows (before Person B's half was added): base / fine-tuned / hosted MAE, within ±1, valid JSON, abstain agreement, real evidence ids, latency, cost</p></div>
+
+<div class="shot"><img src="screenshots/31b-finetune-comparison-60.png"><p><b>31b-finetune-comparison-60</b>: `compare.py` on all 60 checked test rows (30 per student, Person B's half AI-assisted): base / fine-tuned / hosted</p></div>
 
 <div class="shot"><img src="screenshots/33-history-compare.png"><p><b>33-history-compare</b>: History page: two validated ideas compared dimension by dimension</p></div>
