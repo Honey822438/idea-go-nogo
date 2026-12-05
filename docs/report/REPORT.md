@@ -450,7 +450,7 @@ used about 1.1 GiB against an earlier request of 768 MiB.
 Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions
 runs (04–05c), and from the CI cluster run the pods (09), resource usage with the start of a rollout (10)
 and the network policy test (12). In that run the bad image failed to roll out and `rollout undo` restored
-the deployment, but those lines are not in a screenshot. Protected main and Jenkins runs were not captured.
+the deployment, but those lines are not in a screenshot. Protected main is in screenshot 01; Jenkins runs were not captured.
 
 ### Measured requests and limits
 
@@ -504,7 +504,9 @@ hosted model calls were in flight.
 | Deployed on a single-node local cluster | no node-failure tolerance | a managed multi-node cluster |
 
 
-<div class="shot"><h1>Screenshots</h1><img src="screenshots/02b-pr-checks.png"><p><b>02b-pr-checks</b>: Pull request #9 with its checks, before the conflict with main was resolved</p></div>
+<div class="shot"><h1>Screenshots</h1><img src="screenshots/01-protected-main.png"><p><b>01-protected-main</b>: Branch protection on `main`: the repository ruleset "Protection" (4 branch rules, targeting 1 branch)</p></div>
+
+<div class="shot"><img src="screenshots/02b-pr-checks.png"><p><b>02b-pr-checks</b>: Pull request #9 with its checks, before the conflict with main was resolved</p></div>
 
 <div class="shot"><img src="screenshots/02c-pr-merged.png"><p><b>02c-pr-merged</b>: Pull request #9 merged into main</p></div>
 
