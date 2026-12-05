@@ -1,12 +1,13 @@
-from conftest import ROOT
 from fastapi.testclient import TestClient
-from test_engine import request
+from test_engine import SPEC_CONFIG_TEXT, request
 
 from src.main import app
 
 
-def test_endpoints(monkeypatch):
-    monkeypatch.setenv("VERDICT_CONFIG_PATH", str(ROOT / "config" / "verdict.yaml"))
+def test_endpoints(monkeypatch, tmp_path):
+    cfg = tmp_path / "verdict.yaml"
+    cfg.write_text(SPEC_CONFIG_TEXT)
+    monkeypatch.setenv("VERDICT_CONFIG_PATH", str(cfg))
     with TestClient(app) as client:
         assert client.get("/health").status_code == 200
         assert client.get("/ready").json()["engine"] == "m11@v1"

@@ -1,0 +1,109 @@
+{
+  "n": 25,
+  "before": {
+    "thresholds": {
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.5
+    },
+    "n": 25,
+    "agreement": 0.2,
+    "matrix": {
+      "GO": {
+        "GO": 1,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "PIVOT": {
+        "GO": 1,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 5
+      },
+      "NO-GO": {
+        "GO": 1,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 10
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 4
+      }
+    },
+    "false_go": 2,
+    "false_no_go": 0,
+    "false_go_ids": [
+      "lab_05",
+      "lab_24"
+    ]
+  },
+  "after": {
+    "thresholds": {
+      "T_go": 70,
+      "T_no": 50,
+      "floor": 2.5
+    },
+    "n": 25,
+    "agreement": 0.2,
+    "matrix": {
+      "GO": {
+        "GO": 0,
+        "PIVOT": 2,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "PIVOT": {
+        "GO": 0,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 5
+      },
+      "NO-GO": {
+        "GO": 0,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 10
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 4
+      }
+    },
+    "false_go": 0,
+    "false_no_go": 0,
+    "false_go_ids": []
+  },
+  "system_after": {
+    "lab_01": "PIVOT",
+    "lab_02": "INSUFFICIENT_EVIDENCE",
+    "lab_03": "INSUFFICIENT_EVIDENCE",
+    "lab_04": "INSUFFICIENT_EVIDENCE",
+    "lab_05": "PIVOT",
+    "lab_07": "INSUFFICIENT_EVIDENCE",
+    "lab_08": "PIVOT",
+    "lab_09": "INSUFFICIENT_EVIDENCE",
+    "lab_10": "INSUFFICIENT_EVIDENCE",
+    "lab_11": "INSUFFICIENT_EVIDENCE",
+    "lab_12": "INSUFFICIENT_EVIDENCE",
+    "lab_13": "INSUFFICIENT_EVIDENCE",
+    "lab_14": "INSUFFICIENT_EVIDENCE",
+    "lab_15": "INSUFFICIENT_EVIDENCE",
+    "lab_16": "INSUFFICIENT_EVIDENCE",
+    "lab_17": "INSUFFICIENT_EVIDENCE",
+    "lab_18": "INSUFFICIENT_EVIDENCE",
+    "lab_19": "INSUFFICIENT_EVIDENCE",
+    "lab_20": "INSUFFICIENT_EVIDENCE",
+    "lab_21": "INSUFFICIENT_EVIDENCE",
+    "lab_24": "PIVOT",
+    "lab_26": "INSUFFICIENT_EVIDENCE",
+    "lab_27": "INSUFFICIENT_EVIDENCE",
+    "lab_28": "INSUFFICIENT_EVIDENCE",
+    "lab_29": "INSUFFICIENT_EVIDENCE"
+  }
+}
