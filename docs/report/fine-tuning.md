@@ -22,7 +22,7 @@ This is the same contract the hosted scorer meets, so M10 `/score` can serve eit
 | Gemini `gemini-3.6-flash` | 6 |
 
 - Rows produced by an infrastructure failure (e.g. "model unavailable") are dropped and regenerated, so abstentions in the data are real "not enough evidence" judgments.
-- **Gold labels.** The 60 test rows are hand-checked against the rubric by both students, 30 each (`docs/finetune-handcheck.md`). At submission Person A's 30 rows were all checked, but only 2 of Person B's 30, so the comparison below uses Person A's 30 rows. Training rows stay as model drafts. This is a form of distillation: the small model learns to imitate the hosted scorer.
+- **Gold labels.** The 60 test rows are checked against the rubric, 30 by each student (`docs/finetune-handcheck.md`). Person B's check was AI-assisted: an AI (Claude) suggested the score and reason for 28 of the 30 rows, which Person B reviewed against the evidence and accepted; the other 2 kept the draft after AI-assisted review. Every row records this in its `note`. Training rows stay as model drafts. This is a form of distillation: the small model learns to imitate the hosted scorer.
 - **Size:** 300 rows (240 train / 60 test), 50 ideas. 106 rows (35%) are abstentions (`score: null`), which teaches the model to abstain when evidence is thin.
 
 ## Training
@@ -47,21 +47,25 @@ The merged weights are exported to GGUF q4_k_m and served by llama.cpp behind M1
 - TRL's renamed arguments (`processing_class`, `max_length`) are chosen at run time;
 - the predictions are downloaded in their own cell, before the GGUF export, so they survive if the export runs out of memory.
 
-## Evaluation (`eval/finetune/compare.py`, 30 hand-checked test rows)
-Scored against the 30 hand-checked labels (Person A's half; the partner's half was only partly checked, 2 of 30, and is left out). All three models answered the same 30 rows.
+## Evaluation (`eval/finetune/compare.py`, 60 checked test rows)
+All three models answered the same 60 rows.
 
 | Model | n | Valid JSON | Score MAE ↓ | Within ±1 | Abstain agreement | Real evidence ids | Latency p50 | Cost / score |
 |---|---|---|---|---|---|---|---|---|
-| Base Qwen2.5-1.5B (zero-shot) | 30 | 33% | 1.78 | 44% | 90% | – (cites none) | 2.1 s (T4) | $0 |
-| **Fine-tuned (ours)** | 30 | **100%** | 1.83 | 50% | 80% | **100%** | **1.6 s (T4)** | $0 |
-| Hosted gpt-oss-120b (zero-shot) | 30 | 100% | **1.09** | **68%** | 80% | 100% | 1.2 s | $0.00023 |
+| Base Qwen2.5-1.5B (zero-shot) | 60 | 32% | 1.88 | 41% | 89% | – (cites none) | 1.9 s (T4) | $0 |
+| **Fine-tuned (ours)** | 60 | **100%** | 1.66 | 52% | 83% | **100%** | **1.6 s (T4)** | $0 |
+| Hosted gpt-oss-120b (zero-shot) | 60 | 100% | **0.93** | **76%** | 80% | 100% | 4.8 s* | $0.00023 |
+
+\* Includes waiting on the provider's rate limiter.
+
+The two halves differ. On Person A's 30 rows alone the fine-tuned model was no more accurate than the base model (MAE 1.83 against 1.78; hosted 1.09). Its advantage on all 60 rows therefore comes from the AI-assisted half and should be read with caution.
 
 **What fine-tuning fixed.**
 - **Format:** the base model produced the required JSON on a third of rows (invented keys, markdown fences, wrongly formatted ids). The fine-tuned model returns valid JSON on every row.
 - **Citations:** every evidence id it cites exists in the retrieved evidence.
 - **Cost:** in M10 this means no retries or hosted fallback for format errors, at $0 per score.
 
-**What it did not fix.** Score accuracy did not improve: MAE 1.83 against 1.78 for the base model, and the hosted model is clearly better (1.09, 68% within ±1). With 216 training rows the small model learned the output contract, not the rubric's meaning.
+**What it did not fix.** Score accuracy is at best slightly better than the base model (see the two halves above), and the hosted model is clearly better. With 216 training rows the small model learned the output contract, not the rubric's meaning.
 
 **Case where fine-tuning did not help (`ft_004`, risk).**
 - *Idea:* a student version of the household health register a community health worker in Turkana County keeps.
@@ -73,5 +77,5 @@ The JSON is valid and the citations are real, but the judgment is reversed on th
 
 ## Limitations
 - The free-tier daily token caps and the Gemini outages on 2026-12-05 meant the dataset was drafted by several hosted models rather than one, so the label style varies slightly. Each row records its drafter. All 300 planned rows were produced.
-- Only the 60 test rows are hand-checked. Training labels inherit the hosted models' errors.
+- Only the 60 test rows are checked, and half of that check was AI-assisted, so those labels are not independent human judgement. Training labels inherit the hosted models' errors.
 - 60 test rows give wide confidence intervals, so differences of a few points are not significant.

@@ -45,4 +45,7 @@ used about 1.1 GiB against an earlier request of 768 MiB.
 | Live progress stopped after an approval | the UI reconnects to the event stream |
 | A merge left two commands in one workflow step, so no checks ran on main | merged into one command |
 
-Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions runs (04–05c). Protected main, Jenkins runs, pods, rollout, rollback and the network policy test were not captured.
+Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions
+runs (04–05c), and from the CI cluster run the pods (09), resource usage with the start of a rollout (10)
+and the network policy test (12). In that run the bad image failed to roll out and `rollout undo` restored
+the deployment, but those lines are not in a screenshot. Protected main and Jenkins runs were not captured.
