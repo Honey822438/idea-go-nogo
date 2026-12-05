@@ -29,12 +29,40 @@ Every model call goes through M5 `POST /llm`, so keys live in exactly one Secret
   - the labelled set of 30 ideas → a confusion matrix, with **false GOs reported separately** because they are the costly error.
 - **Drift report** (`jobs/evaluation/drift.py`): compares today's score distributions, abstention rate, KB freshness and source mix with the stored baseline, and flags changes above a threshold.
 
-## Results (fill in)
+## Worked example: live run `live-013305`
+The idea was "A note-taking app that reliably syncs markdown notes offline between Linux, Windows and Android for university students". The profile was python/react, 10 h/week × 12 weeks × 2 people, goal portfolio.
+
+The M13 trace has 16 records: 6 decisions, 5 tool calls and 5 LLM calls. The orchestrator moves INTAKE → BUDGET → SCORE → CHALLENGE → VERDICT.
+
+| Step | Agent | What happened | Tokens in | Latency |
+|---|---|---|---|---|
+| search_kb ×4 | 4 scorers (parallel) | hybrid search; 6–8 evidence ids each | 0 | 6.4–7.6 s (first query, cold reranker) |
+| llm_call ×4 | demand, competition, feasibility, risk | rubric scoring as JSON, ids checked | 1,001–1,314 | 0.7–1.0 s |
+| search_kb + llm_call | skeptic (M8) | 4 objections against the scores | 734 | 0.7 s |
+| critic_check | critic (M12) | 2 objections accepted (cited evidence), 2 rejected (no evidence) | 0 | – |
+| verdict | M11 (no LLM) | deterministic decision | 0 | – |
+
+Scores after the accepted challenges:
+
+| Dimension | Score |
+|---|---|
+| Demand & pain | 3.5 |
+| Competition | 1.5 |
+| Differentiation | 4.0 |
+| Feasibility | 4.0 |
+| Risk | 3.0 |
+| Learning | 3.5 |
+
+All four gates pass (8 sources, 3 platforms, 180 estimated hours against 240 available). The result is **PIVOT, score 67.0** (T_go = 70), confidence 0.82, stability **BORDERLINE**. The weakest dimension is competition, and +1 on competition would flip the verdict to GO. The card explains why (the competitors found in the evidence) and lists what would make it a GO.
+
+## Results
 | Metric | Value |
 |---|---|
 | Labelled-set accuracy (before / after threshold tuning) | `TODO` / `TODO` |
 | False GOs (before / after) | `TODO` / `TODO` |
-| Mean tokens and cost per Validate run | ~5–6k tokens, ~$0.0015 (`TODO`: confirm from `/metrics`) |
+| Tokens and cost per Validate run (live-013305) | 5,342 in + 1,352 out = 6,694 tokens, $0.0016, 11.4 s wall time |
+| Mean cost per run (M13 `/metrics`, 5 runs) | $0.0014 |
+| LLM calls through M5 in the session (`/metrics`) | 105 calls, 0 errors, 0 fallbacks, $0.030 in total |
 | Abstention rate per dimension | `TODO` |
 
 [Screenshot placeholders: live run SSE view, trace list for one run, budget approval prompt, eval Job logs, drift report]
