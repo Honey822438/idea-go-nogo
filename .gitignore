@@ -20,3 +20,4 @@ eval/results/
 data/snapshot/
 *.db
 data/raw/
+logs/
