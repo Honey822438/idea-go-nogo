@@ -2,6 +2,8 @@
 
 | File | Caption |
 |---|---|
+| `06-jenkins-green.png` | Jenkins pipeline `ideas`: a green build (tag, build, push, deploy, smoke) |
+| `07-jenkins-failing.png` | Jenkins pipeline `ideas`: a failing build, stopped at the failing stage |
 | `02b-pr-checks.png` | Pull request #9 with its checks, before the conflict with main was resolved |
 | `02c-pr-merged.png` | Pull request #9 merged into main |
 | `03b-merge-conflict-pr9.png` | A real merge conflict on pull request #9 (workflow file and Compose file) |

@@ -456,7 +456,7 @@ used about 1.1 GiB against an earlier request of 768 MiB.
 Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions
 runs (04–05c), and from the CI cluster run the pods (09), resource usage with the start of a rollout (10)
 and the network policy test (12), and from a later one a failed rollout and `rollout undo` restoring the
-deployment (11). Protected main is in screenshot 01; Jenkins runs were not captured.
+deployment (11). Protected main is in screenshot 01. Jenkins: a green build through build, push, deploy and smoke (06) and a failing build (07).
 
 ### Measured requests and limits
 
@@ -574,6 +574,10 @@ after the required checks passed.
 <div class="shot"><img src="screenshots/05b-actions-failing-history.png"><p><b>05b-actions-failing-history</b>: Earlier failing runs (#22/#23: evaluation image copied a missing `services/__init__.py`), then green after the fix</p></div>
 
 <div class="shot"><img src="screenshots/05c-actions-failing-platform.png"><p><b>05c-actions-failing-platform</b>: A failing run: every image build failed the vulnerability scan on pull request #9</p></div>
+
+<div class="shot"><img src="screenshots/06-jenkins-green.png"><p><b>06-jenkins-green</b>: Jenkins pipeline `ideas`: a green build (tag, build, push, deploy, smoke)</p></div>
+
+<div class="shot"><img src="screenshots/07-jenkins-failing.png"><p><b>07-jenkins-failing</b>: Jenkins pipeline `ideas`: a failing build, stopped at the failing stage</p></div>
 
 <div class="shot"><img src="screenshots/09-pods-running.png"><p><b>09-pods-running</b>: CI cluster run (kind on a GitHub runner): pods Running and Ready</p></div>
 

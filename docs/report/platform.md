@@ -48,4 +48,4 @@ used about 1.1 GiB against an earlier request of 768 MiB.
 Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions
 runs (04–05c), and from the CI cluster run the pods (09), resource usage with the start of a rollout (10)
 and the network policy test (12), and from a later one a failed rollout and `rollout undo` restoring the
-deployment (11). Protected main is in screenshot 01; Jenkins runs were not captured.
+deployment (11). Protected main is in screenshot 01. Jenkins: a green build through build, push, deploy and smoke (06) and a failing build (07).
