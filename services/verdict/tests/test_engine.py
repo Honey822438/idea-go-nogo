@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from conftest import ROOT
 from pydantic import ValidationError
@@ -6,7 +8,13 @@ from common.schemas import DIMENSIONS, VerdictRequest, WhatIfRequest
 from src.config import load_config
 from src.engine import decide, shift_weight, what_if
 
-CONFIG = load_config(str(ROOT / "config" / "verdict.yaml"))
+# The spec's worked example and edge cases (docs/spec/02-verdict-engine.md) are defined against the
+# starting thresholds; the live config/verdict.yaml holds the tuned values, so pin the spec values here.
+SPEC_THRESHOLDS = {"T_go": 70, "T_no": 50, "floor": 1.5}
+SPEC_CONFIG_TEXT = re.sub(r"^thresholds: \{.*\}$", "thresholds: {T_go: 70, T_no: 50, floor: 1.5}",
+                          (ROOT / "config" / "verdict.yaml").read_text(), count=1, flags=re.M)
+_LIVE = load_config(str(ROOT / "config" / "verdict.yaml"))
+CONFIG = type(_LIVE).model_validate({**_LIVE.model_dump(), "thresholds": SPEC_THRESHOLDS})
 EXAMPLE = [3.5, 2.0, 3.0, 4.0, 3.5, 4.5]  # in DIMENSIONS order
 
 
