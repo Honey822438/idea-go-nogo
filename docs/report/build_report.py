@@ -52,7 +52,12 @@ def main() -> None:
 
     parts = [
         "---\ntitle: \"Idea Generator with Go / No-Go: project report\"\n"
-        "subtitle: \"CS4032 Software Construction and Development, FAST-NUCES. Group of 2. 2026-12-05\"\n---\n",
+        "subtitle: \"FAST-NUCES. 2026-12-05\"\n---\n\n"
+        '<div class="cover">\n'
+        '<p><b>Course:</b> CS4032 Software Construction and Development &nbsp;&nbsp; <b>Section:</b> SE-5A</p>\n'
+        '<p><b>Instructor:</b> Sir Irfanullah</p>\n'
+        '<p><b>Group members:</b> Malaika (24i-3098) &nbsp;&nbsp; Rehan Ahmad (24i-3012)</p>\n'
+        '</div>\n',
         "# Summary and changes from the architecture\n\n" + subsection("overview.md", "Summary")
         + "\n\n## Changes from the proposed architecture\n\n" + subsection("overview.md", "Changes from the proposed architecture"),
         "# Modules and architecture\n\n" + subsection("overview.md", "Architecture")
@@ -83,7 +88,7 @@ def main() -> None:
         subprocess.run(["pandoc", "-f", "gfm+yaml_metadata_block", "-s", "--metadata", "lang=en", "-c", css.name,
                         "-o", str(html)], input=mermaid(md), text=True, check=True, cwd=R)
         t = html.read_text().replace("</body>", '<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js">'
-                                     "</script><script>mermaid.initialize({startOnLoad:true,theme:'neutral'});</script></body>")
+                                     "</script><script>mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{primaryColor:'#ffffff',primaryTextColor:'#000000',primaryBorderColor:'#000000',lineColor:'#000000',secondaryColor:'#ffffff',tertiaryColor:'#ffffff',edgeLabelBackground:'#ffffff'}});</script></body>")
         html.write_text(t)
         pdf = R / f"{'REPORT' if name == 'REPORT' else '.report-only'}.pdf"
         subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
