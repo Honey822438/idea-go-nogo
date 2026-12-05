@@ -66,15 +66,19 @@ def main() -> None:
         section("platform.md", "Platform") + "\n### Measured requests and limits\n\n" + resources.strip(),
         section("limits.md", "Known limits and next steps"),
     ]
+    contrib = Path("docs/contribution.md").read_text()
+    contrib = re.sub(r"^# .*\n", "", contrib, count=1)
+    contrib = re.sub(r"^## ", "### ", contrib, flags=re.M)
+    appendix = '<div class="shot"><h1>Contribution table</h1></div>\n\n' + contrib.strip()
     shots = captions()
     pages = [
         f'<div class="shot">{"<h1>Screenshots</h1>" if i == 0 else ""}<img src="screenshots/{f}"><p><b>{f.rsplit(".", 1)[0]}</b>: {c}</p></div>\n'
         for i, (f, c) in enumerate(shots)]
     report = "\n\n".join(parts)
-    (R / "REPORT.md").write_text(report + "\n\n" + "\n".join(pages))
+    (R / "REPORT.md").write_text(report + "\n\n" + appendix + "\n\n" + "\n".join(pages))
 
     css = R / "report.css"
-    for name, md in (("report-only", report), ("REPORT", report + "\n\n" + "\n".join(pages))):
+    for name, md in (("report-only", report), ("REPORT", report + "\n\n" + appendix + "\n\n" + "\n".join(pages))):
         html = R / f".{name}.html"
         subprocess.run(["pandoc", "-f", "gfm+yaml_metadata_block", "-s", "--metadata", "lang=en", "-c", css.name,
                         "-o", str(html)], input=mermaid(md), text=True, check=True, cwd=R)
