@@ -19,3 +19,16 @@ pre { font-size: 8pt; background: #f5f5f5; padding: 4px; white-space: pre-wrap; 
 .shot { page-break-before: always; text-align: center; }
 .shot img { max-width: 100%; max-height: 235mm; border: 1px solid #ccc; }
 .shot p { font-size: 10pt; text-align: left; margin-top: 6px; }
+
+/* black and white presentation */
+body, a, p.subtitle, h1, h2, h3, h4 { color: #000; }
+a { text-decoration: none; }
+header#title-block-header { text-align: center; border-top: 2px solid #000; padding-top: 5px; margin-bottom: 0; }
+p.subtitle { margin: 0 0 3px; }
+.cover { text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 6px; }
+.cover p { margin: 1px 0; }
+h1 { border-bottom: 1.5px solid #000; }
+th, td { border: 1px solid #000; }
+th { background: #fff; border-bottom-width: 2px; }
+pre { background: #fff; border: 1px solid #000; }
+.shot img { border: 1px solid #000; filter: grayscale(100%); }
