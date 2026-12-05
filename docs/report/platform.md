@@ -48,4 +48,4 @@ used about 1.1 GiB against an earlier request of 768 MiB.
 Screenshots: pull request checks (02b, 02c), merge conflicts (03, 03b–03d), green and failing Actions
 runs (04–05c), and from the CI cluster run the pods (09), resource usage with the start of a rollout (10)
 and the network policy test (12). In that run the bad image failed to roll out and `rollout undo` restored
-the deployment, but those lines are not in a screenshot. Protected main and Jenkins runs were not captured.
+the deployment, but those lines are not in a screenshot. Protected main is in screenshot 01; Jenkins runs were not captured.

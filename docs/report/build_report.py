@@ -58,8 +58,8 @@ def main() -> None:
         "# Modules and architecture\n\n" + subsection("overview.md", "Architecture")
         + "\n\n## Modules\n\n" + subsection("overview.md", "Modules"),
         section("verdict-design.md", "Verdict design") + "\n## Tuning results: confusion matrices\n\n" + matrices.strip()
-        + "\n\nScreenshots: verdict cards (16, 17), INSUFFICIENT_EVIDENCE (20, 20b), challenge (18, 18b). "
-        "What-if version 2 was not captured.",
+        + "\n\nScreenshots: verdict cards (16, 17), INSUFFICIENT_EVIDENCE (20, 20b), challenge (18, 18b), "
+        "what-if version 2 (19).",
         section("knowledge-base.md", "Knowledge base"),
         section("fine-tuning.md", "Fine-tuning"),
         section("agenticops.md", "AgenticOps results"),
